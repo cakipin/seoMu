@@ -727,20 +727,46 @@ function seomu_render_dashboard() {
         function seomuRenderSvgChart(labels, views, users) {
             var box = document.getElementById('seomu-an-chart'); if (!box) return;
             if (!labels || !labels.length) { box.innerHTML = '<div style="text-align:center;padding-top:85px;color:#646970;font-size:12px;">Belum ada data grafik.</div>'; return; }
-            var w = Math.max(420, box.clientWidth - 20), h = 195, padL = 38, padR = 14, padT = 14, padB = 26;
+            var w = Math.max(420, box.clientWidth - 20), h = 195, padL = 38, padR = 14, padT = 20, padB = 28;
+            var plotW = w - padL - padR, plotH = h - padT - padB;
             var maxV = Math.max(1, Math.max.apply(null, views.concat(users)));
-            var n = labels.length, stepX = n > 1 ? (w - padL - padR) / (n - 1) : 0;
-            function pts(arr){ return arr.map(function(val, i){ var x = padL + (n>1 ? i*stepX : (w-padL-padR)/2); var y = padT + (h-padT-padB)*(1 - val/maxV); return x.toFixed(1)+','+y.toFixed(1); }).join(' '); }
+            var n = labels.length, slotW = plotW / n;
+            var barW = Math.min(34, Math.max(5, slotW * 0.28));
+            function cx(i){ return padL + slotW * i + slotW / 2; }
+            function cy(val){ return padT + plotH * (1 - (val / maxV)); }
             var ns = 'http://www.w3.org/2000/svg';
             var svg = document.createElementNS(ns, 'svg'); svg.setAttribute('viewBox', '0 0 '+w+' '+h); svg.setAttribute('style', 'width:100%;height:100%;display:block;');
-            [0, 0.5, 1].forEach(function(frac){ var y = padT + (h-padT-padB)*(1-frac); var ln = document.createElementNS(ns,'line'); ln.setAttribute('x1',padL); ln.setAttribute('x2',w-padR); ln.setAttribute('y1',y); ln.setAttribute('y2',y); ln.setAttribute('stroke','#e5e7eb'); ln.setAttribute('stroke-width','1'); svg.appendChild(ln); var tx = document.createElementNS(ns,'text'); tx.setAttribute('x',padL-6); tx.setAttribute('y',y+3); tx.setAttribute('text-anchor','end'); tx.setAttribute('font-size','10'); tx.setAttribute('fill','#646970'); tx.textContent = Math.round(maxV*frac); svg.appendChild(tx); });
-            var p1 = document.createElementNS(ns,'polyline'); p1.setAttribute('fill','none'); p1.setAttribute('stroke','#2271b1'); p1.setAttribute('stroke-width','2.2'); p1.setAttribute('points', pts(views)); svg.appendChild(p1);
-            var p2 = document.createElementNS(ns,'polyline'); p2.setAttribute('fill','none'); p2.setAttribute('stroke','#059669'); p2.setAttribute('stroke-width','2'); p2.setAttribute('stroke-dasharray','4 3'); p2.setAttribute('points', pts(users)); svg.appendChild(p2);
+            [0, 0.5, 1].forEach(function(frac){ var y = padT + plotH*(1-frac); var ln = document.createElementNS(ns,'line'); ln.setAttribute('x1',padL); ln.setAttribute('x2',w-padR); ln.setAttribute('y1',y); ln.setAttribute('y2',y); ln.setAttribute('stroke','#e5e7eb'); ln.setAttribute('stroke-width','1'); svg.appendChild(ln); var tx = document.createElementNS(ns,'text'); tx.setAttribute('x',padL-6); tx.setAttribute('y',y+3); tx.setAttribute('text-anchor','end'); tx.setAttribute('font-size','10'); tx.setAttribute('fill','#646970'); tx.textContent = Math.round(maxV*frac); svg.appendChild(tx); });
+            function addBar(x, val, color, showLbl) {
+                var bh = Math.max(val > 0 ? 4 : 0, plotH * (val / maxV));
+                var by = padT + plotH - bh;
+                var r = document.createElementNS(ns,'rect');
+                r.setAttribute('x', x); r.setAttribute('y', by); r.setAttribute('width', barW); r.setAttribute('height', bh);
+                r.setAttribute('rx', '3'); r.setAttribute('fill', color); r.setAttribute('fill-opacity', '0.88');
+                svg.appendChild(r);
+                if (showLbl && val > 0) {
+                    var vt = document.createElementNS(ns,'text');
+                    vt.setAttribute('x', x + barW/2); vt.setAttribute('y', Math.max(12, by - 4));
+                    vt.setAttribute('text-anchor','middle'); vt.setAttribute('font-size','10'); vt.setAttribute('font-weight','700'); vt.setAttribute('fill', color);
+                    vt.textContent = val; svg.appendChild(vt);
+                }
+            }
+            var showLabels = (n <= 14);
+            for (var i = 0; i < n; i++) {
+                var center = cx(i);
+                addBar(center - barW - 2, views[i] || 0, '#2271b1', showLabels);
+                addBar(center + 2, users[i] || 0, '#059669', showLabels);
+            }
+            if (n > 1) {
+                function pts(arr){ return arr.map(function(val, i){ return cx(i).toFixed(1)+','+cy(val||0).toFixed(1); }).join(' '); }
+                var p1 = document.createElementNS(ns,'polyline'); p1.setAttribute('fill','none'); p1.setAttribute('stroke','#1d4ed8'); p1.setAttribute('stroke-width','2'); p1.setAttribute('points', pts(views)); svg.appendChild(p1);
+                var p2 = document.createElementNS(ns,'polyline'); p2.setAttribute('fill','none'); p2.setAttribute('stroke','#047857'); p2.setAttribute('stroke-width','1.8'); p2.setAttribute('stroke-dasharray','4 3'); p2.setAttribute('points', pts(users)); svg.appendChild(p2);
+            }
             var every = Math.max(1, Math.ceil(n / 7));
-            labels.forEach(function(lb, i){ if (i % every !== 0 && i !== n-1) return; var x = padL + (n>1 ? i*stepX : (w-padL-padR)/2); var tx = document.createElementNS(ns,'text'); tx.setAttribute('x',x); tx.setAttribute('y',h-6); tx.setAttribute('text-anchor','middle'); tx.setAttribute('font-size','10'); tx.setAttribute('fill','#646970'); tx.textContent = lb; svg.appendChild(tx); });
+            labels.forEach(function(lb, i){ if (i % every !== 0 && i !== n-1) return; var tx = document.createElementNS(ns,'text'); tx.setAttribute('x',cx(i)); tx.setAttribute('y',h-7); tx.setAttribute('text-anchor','middle'); tx.setAttribute('font-size','10'); tx.setAttribute('fill','#646970'); tx.textContent = lb; svg.appendChild(tx); });
             box.innerHTML = ''; box.appendChild(svg);
             var leg = document.createElement('div'); leg.style.cssText = 'display:flex;gap:14px;font-size:11px;color:#50575e;justify-content:flex-end;margin-top:-18px;padding-right:6px;';
-            leg.innerHTML = '<span><strong style="color:#2271b1;">—</strong> Pageviews</span><span><strong style="color:#059669;">- -</strong> Users/Visitors</span>';
+            leg.innerHTML = '<span><strong style="color:#2271b1;">■</strong> Pageviews</span><span><strong style="color:#059669;">■</strong> Users/Visitors</span>';
             box.appendChild(leg);
         }
         function seomuFillList(id, items, emptyMsg) {
