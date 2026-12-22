@@ -162,7 +162,7 @@ function seomu_render_dashboard() {
             .seomu-kpi-val { font-size: 18px; font-weight: 700; color: #1d2327; margin-top: 2px; }
             .seomu-an-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
             .seomu-chart-box { width: 100%; height: 220px; border: 1px solid #f0f0f1; border-radius: 6px; background: #fcfcfd; padding: 8px; box-sizing: border-box; }
-            .seomu-chart-toolbar { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-bottom: 6px; }
+            .seomu-chart-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
             .seomu-chart-switch { display: inline-flex; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; background: #f8fafc; }
             .seomu-chart-switch button { border: none; background: transparent; padding: 3px 10px; font-size: 11px; font-weight: 600; color: #475569; cursor: pointer; line-height: 1.4; }
             .seomu-chart-switch button.is-active { background: #2271b1; color: #fff; }
@@ -537,7 +537,11 @@ function seomu_render_dashboard() {
                             <div class="seomu-kpi"><div class="seomu-kpi-label">Bounce Rate</div><div id="kpi-bounce" class="seomu-kpi-val">-</div></div>
                         </div>
                         <div class="seomu-chart-toolbar">
-                            <div class="seomu-chart-switch" role="group" aria-label="Mode Grafik">
+                            <div class="seomu-chart-switch seomu-src-switch" role="group" aria-label="Sumber Data">
+                                <button type="button" data-an-src="auto" class="is-active">GA4</button>
+                                <button type="button" data-an-src="native">Lokal</button>
+                            </div>
+                            <div class="seomu-chart-switch seomu-mode-switch" role="group" aria-label="Mode Grafik">
                                 <button type="button" data-chart-mode="bar" class="is-active">Bar</button>
                                 <button type="button" data-chart-mode="line">Line</button>
                             </div>
@@ -839,9 +843,10 @@ function seomu_render_dashboard() {
             document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
             seomuToast('Statistik berhasil diunduh (CSV).', 'success');
         });
+        window.seomuAnSource = 'auto';
         window.seomuLoadAnalytics = function(force) {
             $('#seomu-an-source').text('Memuat...').removeClass('is-ga4');
-            $.post(seomuAjaxUrl, {action:'seomu_get_hybrid_analytics', nonce:seomuNonce, range:$('#seomu-an-range').val(), refresh:force?1:0}, function(r){
+            $.post(seomuAjaxUrl, {action:'seomu_get_hybrid_analytics', nonce:seomuNonce, range:$('#seomu-an-range').val(), source:window.seomuAnSource, refresh:force?1:0}, function(r){
                 if (!r.success || !r.data) { seomuToast('Gagal memuat statistik.', 'error'); return; }
                 var d = r.data;
                 window.seomuLastAnalytics = d;
@@ -862,10 +867,16 @@ function seomu_render_dashboard() {
         };
         $('#seomu-an-range').change(function(){ window.seomuLoadAnalytics(false); });
         $('#btn-an-refresh').click(function(e){ e.preventDefault(); window.seomuLoadAnalytics(true); });
+        $(document).on('click', '.seomu-src-switch button[data-an-src]', function(){
+            window.seomuAnSource = $(this).attr('data-an-src');
+            $('.seomu-src-switch button[data-an-src]').removeClass('is-active');
+            $(this).addClass('is-active');
+            window.seomuLoadAnalytics(false);
+        });
         $(document).on('click', '.seomu-chart-switch button[data-chart-mode]', function(){
             var mode = $(this).attr('data-chart-mode');
             window.seomuChartMode = mode;
-            $('.seomu-chart-switch button[data-chart-mode]').removeClass('is-active');
+            $('.seomu-mode-switch button[data-chart-mode]').removeClass('is-active');
             $(this).addClass('is-active');
             if (window.seomuLastAnalytics && window.seomuLastAnalytics.chart) {
                 seomuRenderSvgChart(window.seomuLastAnalytics.chart.labels, window.seomuLastAnalytics.chart.views, window.seomuLastAnalytics.chart.users, mode);

@@ -370,6 +370,12 @@ add_action( 'wp_ajax_seomu_get_hybrid_analytics', function() {
         $days      = in_array( $range_raw, [ 7, 30, 90 ], true ) ? $range_raw : 7;
     }
     $refresh   = ! empty( $_POST['refresh'] );
+    $src_raw   = isset( $_POST['source'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['source'] ) ) : 'auto';
+    $src_mode  = in_array( $src_raw, [ 'auto', 'native', 'ga4' ], true ) ? $src_raw : 'auto';
+
+    if ( $src_mode === 'native' ) {
+        wp_send_json_success( seomu_native_fetch_dashboard_data( $days, '' ) );
+    }
 
     $prop_id = preg_replace( '/\D/', '', (string) get_option( 'seomu_ga4_property_id', '' ) );
     $sa_json = seomu_get_secret( 'seomu_ga4_service_account_json' );
@@ -457,7 +463,7 @@ if ( ! function_exists( 'seomu_render_wp_welcome_analytics' ) ) {
                 <div class="seomu-wpd-kpi"><small>Avg. Duration</small><strong id="wpd-dur">-</strong></div>
                 <div class="seomu-wpd-kpi"><small>Bounce Rate</small><strong id="wpd-bounce">-</strong></div>
             </div>
-            <div style="display:flex; justify-content:flex-end; margin-bottom:6px;"><div class="seomu-wpd-switch" role="group" aria-label="Mode Grafik"><button type="button" data-wpd-mode="bar" class="is-active">Bar</button><button type="button" data-wpd-mode="line">Line</button></div></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;"><div class="seomu-wpd-switch" role="group" aria-label="Sumber Data"><button type="button" data-wpd-src="auto" class="is-active">GA4</button><button type="button" data-wpd-src="native">Lokal</button></div><div class="seomu-wpd-switch" role="group" aria-label="Mode Grafik"><button type="button" data-wpd-mode="bar" class="is-active">Bar</button><button type="button" data-wpd-mode="line">Line</button></div></div>
             <div id="seomu-wpd-chart" class="seomu-wpd-chart"><div style="text-align:center; padding-top:58px; color:#646970; font-size:12px;">Memuat grafik statistik...</div></div>
         </div>
         <script>
@@ -466,7 +472,7 @@ if ( ! function_exists( 'seomu_render_wp_welcome_analytics' ) ) {
             var nonce   = '<?php echo esc_js( $nonce ); ?>';
             function fmtNum(v){ return (v===null||typeof v==='undefined') ? '—' : Number(v).toLocaleString('id-ID'); }
             function fmtDur(s){ if(s===null||typeof s==='undefined') return '—'; s=Math.round(Number(s)); return Math.floor(s/60)+'m '+(s%60)+'s'; }
-            var wpdMode = 'bar', wpdData = null;
+            var wpdMode = 'bar', wpdSource = 'auto', wpdData = null;
             function renderChart(labels, views, users){
                 var box = document.getElementById('seomu-wpd-chart'); if (!box) return;
                 if (!labels || !labels.length) { box.innerHTML = '<div style="text-align:center;padding-top:58px;color:#646970;font-size:12px;">Belum ada data grafik.</div>'; return; }
@@ -497,7 +503,7 @@ if ( ! function_exists( 'seomu_render_wp_welcome_analytics' ) ) {
             }
             function loadWpd(){
                 $('#seomu-wpd-source').text('Memuat...').removeClass('is-ga4');
-                $.post(ajaxUrl, {action:'seomu_get_hybrid_analytics', nonce:nonce, range:$('#seomu-wpd-range').val(), refresh:0}, function(r){
+                $.post(ajaxUrl, {action:'seomu_get_hybrid_analytics', nonce:nonce, range:$('#seomu-wpd-range').val(), source:wpdSource, refresh:0}, function(r){
                     if (!r.success || !r.data) return;
                     var d = r.data;
                     $('#seomu-wpd-source').text(d.source==='ga4'?'GA4 Live':'Native Lokal').toggleClass('is-ga4', d.source==='ga4');
@@ -510,7 +516,8 @@ if ( ! function_exists( 'seomu_render_wp_welcome_analytics' ) ) {
                     renderChart(d.chart.labels, d.chart.views, d.chart.users);
                 });
             }
-            $(document).on('click', '.seomu-wpd-switch button[data-wpd-mode]', function(){ wpdMode=$(this).attr('data-wpd-mode'); $('.seomu-wpd-switch button').removeClass('is-active'); $(this).addClass('is-active'); if(wpdData) renderChart(wpdData.labels, wpdData.views, wpdData.users); });
+            $(document).on('click', '.seomu-wpd-switch button[data-wpd-mode]', function(){ wpdMode=$(this).attr('data-wpd-mode'); $('.seomu-wpd-switch button[data-wpd-mode]').removeClass('is-active'); $(this).addClass('is-active'); if(wpdData) renderChart(wpdData.labels, wpdData.views, wpdData.users); });
+            $(document).on('click', '.seomu-wpd-switch button[data-wpd-src]', function(){ wpdSource=$(this).attr('data-wpd-src'); $('.seomu-wpd-switch button[data-wpd-src]').removeClass('is-active'); $(this).addClass('is-active'); loadWpd(); });
             $('#seomu-wpd-range').change(loadWpd);
             loadWpd();
         });
