@@ -43,7 +43,7 @@ function seomu_render_dashboard() {
         'seomu_enable_watermark', 'seomu_enable_webp', 'seomu_enable_cf_auto', 'seomu_enable_interlinks',
         'seomu_enable_autolink_titles', 'seomu_enable_silo_interlinks', 'seomu_enable_indexnow',
         'seomu_enable_404', 'seomu_enable_redirect', 'seomu_enable_bulk_tools', 'seomu_enable_analytics',
-        'seomu_enable_seo_head', 'seomu_enable_og_tags', 'seomu_enable_schema', 'seomu_enable_news_sitemap'
+        'seomu_enable_seo_head', 'seomu_enable_og_tags', 'seomu_enable_schema', 'seomu_enable_news_sitemap', 'seomu_enable_core_sitemap'
     ];
     $active_count = 0;
     foreach ( $feat_keys as $k ) {
@@ -298,6 +298,7 @@ function seomu_render_dashboard() {
                                 'seomu_enable_og_tags'         => 'OpenGraph & Twitter Card (Share Medsos)',
                                 'seomu_enable_schema'          => 'Schema.org JSON-LD (Rich Results)',
                                 'seomu_enable_news_sitemap'    => 'Google News Sitemap (/sitemap-news.xml)',
+                                'seomu_enable_core_sitemap'    => 'Core XML Sitemap (/wp-sitemap.xml)',
                             ];
                             foreach ( $feats as $key => $label ) : ?>
                                 <div class="toggle-item">

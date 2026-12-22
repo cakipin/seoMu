@@ -100,7 +100,13 @@ add_action( 'parse_request', function() {
     exit;
 }, 5 );
 
-// 2. EXCLUDE NOINDEX DARI WORDPRESS CORE /wp-sitemap.xml
+// 2A. ON/OFF WORDPRESS CORE SITEMAP (/wp-sitemap.xml — anti-duplikat plugin sitemap lain)
+add_filter( 'wp_sitemaps_enabled', function( $enabled ) {
+    if ( ! get_option( 'seomu_enable_core_sitemap' ) ) return false;
+    return $enabled;
+} );
+
+// 2B. EXCLUDE NOINDEX DARI WORDPRESS CORE /wp-sitemap.xml
 add_filter( 'wp_sitemaps_posts_query_args', function( $args, $post_type ) {
     if ( $post_type !== 'post' && $post_type !== 'page' ) return $args;
     $meta_q = isset( $args['meta_query'] ) && is_array( $args['meta_query'] ) ? $args['meta_query'] : [];
@@ -200,7 +206,7 @@ if ( ! function_exists( 'seomu_render_gnews_card' ) ) {
                     <td>
                         <div style="font-size:12px; line-height:1.75; color:#2c3338;">
                             <div><strong>News Sitemap (48 jam):</strong> <a href="<?php echo esc_url( $news_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $news_url ); ?></a> <?php echo $gnews_on ? '<span style="color:#059669;font-weight:700;">● Aktif</span>' : '<span style="color:#64748b;">(Aktifkan switch di tab Fitur)</span>'; ?></div>
-                            <div><strong>Core XML Sitemap:</strong> <a href="<?php echo esc_url( $wp_sitemap ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $wp_sitemap ); ?></a></div>
+                            <div><strong>Core XML Sitemap:</strong> <a href="<?php echo esc_url( $wp_sitemap ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $wp_sitemap ); ?></a> <?php echo get_option( 'seomu_enable_core_sitemap' ) ? '<span style="color:#059669;font-weight:700;">● Aktif</span>' : '<span style="color:#64748b;">(Nonaktif — pakai plugin lain)</span>'; ?></div>
                             <div><strong>RSS Feed:</strong> <a href="<?php echo esc_url( $rss_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $rss_url ); ?></a></div>
                             <div style="margin-top:6px;"><a class="button button-secondary button-small" href="https://publishercenter.google.com/" target="_blank" rel="noopener noreferrer">Daftar di Google Publisher Center ↗</a></div>
                         </div>

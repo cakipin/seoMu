@@ -81,6 +81,7 @@ final class SEOMu_Pro {
                 'seomu_enable_og_tags',
                 'seomu_enable_schema',
                 'seomu_enable_news_sitemap',
+                'seomu_enable_core_sitemap',
                 'seomu_gnews_name',
                 'seomu_gnews_lang',
                 'seomu_publisher_logo'
