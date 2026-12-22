@@ -259,6 +259,15 @@ function seomu_render_seo_head() {
         if ( $meta['nofollow'] ) $robots[] = 'nofollow';
     } elseif ( is_search() || is_404() ) {
         $robots[] = 'noindex';
+    } elseif ( is_category() || is_tag() || is_tax() ) {
+        $term = get_queried_object();
+        if ( $term && isset( $term->term_id ) ) {
+            $term_link = get_term_link( $term );
+            if ( ! is_wp_error( $term_link ) ) $canonical = (string) $term_link;
+            $title = single_term_title( '', false ) . ' | ' . $site_name;
+            $tdesc = trim( wp_strip_all_tags( term_description( $term->term_id ) ) );
+            if ( $tdesc !== '' ) $desc = $tdesc;
+        }
     }
 
     echo "\n<!-- SEOMu Pro Standalone SEO -->\n";

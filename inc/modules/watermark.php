@@ -166,10 +166,7 @@ function seomu_apply_watermark($target_file) {
         case 'image/webp': imagewebp($image, $target_file, 90); break;
     }
 
-    // Bersihkan Memori
-    imagedestroy($image);
-    imagedestroy($logo);
-    imagedestroy($resized_logo);
+    // Memori GdImage dibersihkan otomatis oleh PHP 8.0+
 
     return true;
 }
