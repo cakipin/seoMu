@@ -65,7 +65,11 @@ function seomu_render_dashboard() {
             .seomu-header { padding: 14px 22px; border-bottom: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center; background: #fcfcfc; gap: 12px; flex-wrap: wrap; }
             .seomu-header h1 { margin: 0; color: #2271b1; font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
             .version-tag { background: #e5f5fa; color: #0085ba; padding: 2px 8px; border-radius: 12px; font-size: 11px; border: 1px solid #b5e3f2; font-weight: 600; }
-            .credit-tag { font-size: 12px; font-weight: normal; color: #646970; font-style: italic; margin: 2px 0 0 2px; }
+            .credit-tag { font-size: 10.5px; font-weight: normal; color: #64748b; margin: 2px 0 0 2px; line-height: 1.4; }
+            .credit-tag a { color: #2271b1; text-decoration: none; font-weight: 600; }
+            .credit-tag a:hover { text-decoration: underline; }
+            .credit-readme-link { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; color: #475569; text-decoration: none; margin: 2px 0 0 2px; font-weight: 600; }
+            .credit-readme-link:hover { color: #2271b1; text-decoration: underline; }
 
             /* TABS */
             .seomu-tabs { display: flex; background: #f6f7f7; border-bottom: 1px solid #c3c4c7; padding: 0; flex-wrap: wrap; }
@@ -185,7 +189,8 @@ function seomu_render_dashboard() {
             <div class="seomu-header">
                 <div>
                     <h1>🚀 SEOMu Pro <span class="version-tag">v<?php echo esc_html( defined('SEOMU_VERSION') ? SEOMU_VERSION : '0.1.0' ); ?></span></h1>
-                    <div class="credit-tag">Developed by <strong>Cak iPin LabMu</strong></div>
+                    <div class="credit-tag">Developed by <a href="javascript:void(0)" onclick="seomuOpenTab(null, 'view-readme')">Cak iPin LabMu</a></div>
+                    <div><a href="javascript:void(0)" class="credit-readme-link" onclick="seomuOpenTab(null, 'view-readme')">📖 Readme &amp; Panduan</a></div>
                 </div>
                 <p class="submit" style="margin:0; padding:0;">
                     <input type="submit" name="submit" id="submit" class="button button-primary btn-large" value="💾 Simpan Semua Perubahan">
@@ -201,7 +206,6 @@ function seomu_render_dashboard() {
                 <button type="button" class="seomu-tab-btn" data-seomu-tab-btn="view-img" onclick="seomuOpenTab(event, 'view-img')"><span class="dashicons dashicons-format-image"></span> Image SEO</button>
                 <button type="button" class="seomu-tab-btn" data-seomu-tab-btn="view-data" onclick="seomuOpenTab(event, 'view-data')"><span class="dashicons dashicons-database"></span> Data Link</button>
                 <button type="button" class="seomu-tab-btn" data-seomu-tab-btn="view-bulk" onclick="seomuOpenTab(event, 'view-bulk')"><span class="dashicons dashicons-hammer"></span> Bulk Tools</button>
-                <button type="button" class="seomu-tab-btn" onclick="seomuOpenTab(event, 'view-readme')"><span class="dashicons dashicons-book-alt"></span> Readme</button>
             </div>
 
             <div class="seomu-content-wrap">
