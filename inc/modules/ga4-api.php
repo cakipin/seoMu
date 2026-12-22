@@ -430,6 +430,9 @@ if ( ! function_exists( 'seomu_render_wp_welcome_analytics' ) ) {
                 .seomu-wpd-kpi small { display: block; font-size: 10.5px; text-transform: uppercase; color: #646970; font-weight: 600; }
                 .seomu-wpd-kpi strong { display: block; font-size: 18px; color: #1d2327; margin-top: 2px; }
                 .seomu-wpd-chart { width: 100%; height: 150px; border: 1px solid #f0f0f1; border-radius: 6px; background: #fcfcfd; padding: 6px; box-sizing: border-box; }
+                .seomu-wpd-switch { display: inline-flex; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; background: #f8fafc; }
+                .seomu-wpd-switch button { border: none; background: transparent; padding: 2px 9px; font-size: 11px; font-weight: 600; color: #475569; cursor: pointer; line-height: 1.4; }
+                .seomu-wpd-switch button.is-active { background: #2271b1; color: #fff; }
                 @media (max-width: 960px) { .seomu-wpd-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
             </style>
             <div class="seomu-wpd-head">
@@ -454,6 +457,7 @@ if ( ! function_exists( 'seomu_render_wp_welcome_analytics' ) ) {
                 <div class="seomu-wpd-kpi"><small>Avg. Duration</small><strong id="wpd-dur">-</strong></div>
                 <div class="seomu-wpd-kpi"><small>Bounce Rate</small><strong id="wpd-bounce">-</strong></div>
             </div>
+            <div style="display:flex; justify-content:flex-end; margin-bottom:6px;"><div class="seomu-wpd-switch" role="group" aria-label="Mode Grafik"><button type="button" data-wpd-mode="bar" class="is-active">Balok</button><button type="button" data-wpd-mode="line">Line</button></div></div>
             <div id="seomu-wpd-chart" class="seomu-wpd-chart"><div style="text-align:center; padding-top:58px; color:#646970; font-size:12px;">Memuat grafik statistik...</div></div>
         </div>
         <script>
@@ -462,6 +466,7 @@ if ( ! function_exists( 'seomu_render_wp_welcome_analytics' ) ) {
             var nonce   = '<?php echo esc_js( $nonce ); ?>';
             function fmtNum(v){ return (v===null||typeof v==='undefined') ? '—' : Number(v).toLocaleString('id-ID'); }
             function fmtDur(s){ if(s===null||typeof s==='undefined') return '—'; s=Math.round(Number(s)); return Math.floor(s/60)+'m '+(s%60)+'s'; }
+            var wpdMode = 'bar', wpdData = null;
             function renderChart(labels, views, users){
                 var box = document.getElementById('seomu-wpd-chart'); if (!box) return;
                 if (!labels || !labels.length) { box.innerHTML = '<div style="text-align:center;padding-top:58px;color:#646970;font-size:12px;">Belum ada data grafik.</div>'; return; }
@@ -476,11 +481,15 @@ if ( ! function_exists( 'seomu_render_wp_welcome_analytics' ) ) {
                 var svg = document.createElementNS(ns,'svg'); svg.setAttribute('viewBox','0 0 '+w+' '+h); svg.setAttribute('style','width:100%;height:100%;display:block;');
                 [0,0.5,1].forEach(function(f){ var y=padT+plotH*(1-f); var ln=document.createElementNS(ns,'line'); ln.setAttribute('x1',padL); ln.setAttribute('x2',w-padR); ln.setAttribute('y1',y); ln.setAttribute('y2',y); ln.setAttribute('stroke','#e5e7eb'); svg.appendChild(ln); var tx=document.createElementNS(ns,'text'); tx.setAttribute('x',padL-6); tx.setAttribute('y',y+3); tx.setAttribute('text-anchor','end'); tx.setAttribute('font-size','9.5'); tx.setAttribute('fill','#646970'); tx.textContent=Math.round(maxV*f); svg.appendChild(tx); });
                 function addBar(x, val, color){ var bh=Math.max(val>0?4:0, plotH*(val/maxV)); var by=padT+plotH-bh; var r=document.createElementNS(ns,'rect'); r.setAttribute('x',x); r.setAttribute('y',by); r.setAttribute('width',barW); r.setAttribute('height',bh); r.setAttribute('rx','3'); r.setAttribute('fill',color); r.setAttribute('fill-opacity','0.88'); svg.appendChild(r); if(n<=14 && val>0){ var vt=document.createElementNS(ns,'text'); vt.setAttribute('x',x+barW/2); vt.setAttribute('y',Math.max(10,by-3)); vt.setAttribute('text-anchor','middle'); vt.setAttribute('font-size','9.5'); vt.setAttribute('font-weight','700'); vt.setAttribute('fill',color); vt.textContent=val; svg.appendChild(vt); } }
-                for(var i=0;i<n;i++){ var c=cx(i); addBar(c-barW-2, views[i]||0, '#2271b1'); addBar(c+2, users[i]||0, '#059669'); }
-                if(n>1){
-                    function pts(arr){ return arr.map(function(val,i){ return cx(i).toFixed(1)+','+cy(val||0).toFixed(1); }).join(' '); }
-                    var p1=document.createElementNS(ns,'polyline'); p1.setAttribute('fill','none'); p1.setAttribute('stroke','#1d4ed8'); p1.setAttribute('stroke-width','1.8'); p1.setAttribute('points',pts(views)); svg.appendChild(p1);
-                    var p2=document.createElementNS(ns,'polyline'); p2.setAttribute('fill','none'); p2.setAttribute('stroke','#047857'); p2.setAttribute('stroke-width','1.6'); p2.setAttribute('stroke-dasharray','4 3'); p2.setAttribute('points',pts(users)); svg.appendChild(p2);
+                if (wpdMode === 'bar') {
+                    for(var i=0;i<n;i++){ var c=cx(i); addBar(c-barW-2, views[i]||0, '#2271b1'); addBar(c+2, users[i]||0, '#059669'); }
+                } else {
+                    function addLine(arr, color, dashed){
+                        if(n>1){ var pts=arr.map(function(val,i){ return cx(i).toFixed(1)+','+cy(val||0).toFixed(1); }).join(' '); var pl=document.createElementNS(ns,'polyline'); pl.setAttribute('fill','none'); pl.setAttribute('stroke',color); pl.setAttribute('stroke-width','2'); if(dashed) pl.setAttribute('stroke-dasharray','4 3'); pl.setAttribute('points',pts); svg.appendChild(pl); }
+                        arr.forEach(function(val,i){ var px=cx(i), py=cy(val||0); var dot=document.createElementNS(ns,'circle'); dot.setAttribute('cx',px); dot.setAttribute('cy',py); dot.setAttribute('r','3.5'); dot.setAttribute('fill',color); dot.setAttribute('stroke','#fff'); dot.setAttribute('stroke-width','1.2'); svg.appendChild(dot); if(n<=14 && (val||0)>0){ var vt=document.createElementNS(ns,'text'); vt.setAttribute('x',px); vt.setAttribute('y',Math.max(10,py-6)); vt.setAttribute('text-anchor','middle'); vt.setAttribute('font-size','9.5'); vt.setAttribute('font-weight','700'); vt.setAttribute('fill',color); vt.textContent=val; svg.appendChild(vt); } });
+                    }
+                    addLine(views, '#2271b1', false);
+                    addLine(users, '#059669', true);
                 }
                 var every = Math.max(1, Math.ceil(n / 7));
                 labels.forEach(function(lb,i){ if(i%every!==0 && i!==n-1) return; var tx=document.createElementNS(ns,'text'); tx.setAttribute('x',cx(i)); tx.setAttribute('y',h-5); tx.setAttribute('text-anchor','middle'); tx.setAttribute('font-size','9.5'); tx.setAttribute('fill','#646970'); tx.textContent=lb; svg.appendChild(tx); });
@@ -497,9 +506,11 @@ if ( ! function_exists( 'seomu_render_wp_welcome_analytics' ) ) {
                     $('#wpd-sess').text(fmtNum(d.kpis.sessions));
                     $('#wpd-dur').text(fmtDur(d.kpis.avg_dur));
                     $('#wpd-bounce').text(d.kpis.bounce===null?'—':d.kpis.bounce+'%');
+                    wpdData = d.chart;
                     renderChart(d.chart.labels, d.chart.views, d.chart.users);
                 });
             }
+            $(document).on('click', '.seomu-wpd-switch button[data-wpd-mode]', function(){ wpdMode=$(this).attr('data-wpd-mode'); $('.seomu-wpd-switch button').removeClass('is-active'); $(this).addClass('is-active'); if(wpdData) renderChart(wpdData.labels, wpdData.views, wpdData.users); });
             $('#seomu-wpd-range').change(loadWpd);
             loadWpd();
         });

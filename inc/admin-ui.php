@@ -162,6 +162,10 @@ function seomu_render_dashboard() {
             .seomu-kpi-val { font-size: 18px; font-weight: 700; color: #1d2327; margin-top: 2px; }
             .seomu-an-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
             .seomu-chart-box { width: 100%; height: 220px; border: 1px solid #f0f0f1; border-radius: 6px; background: #fcfcfd; padding: 8px; box-sizing: border-box; }
+            .seomu-chart-toolbar { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-bottom: 6px; }
+            .seomu-chart-switch { display: inline-flex; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; background: #f8fafc; }
+            .seomu-chart-switch button { border: none; background: transparent; padding: 3px 10px; font-size: 11px; font-weight: 600; color: #475569; cursor: pointer; line-height: 1.4; }
+            .seomu-chart-switch button.is-active { background: #2271b1; color: #fff; }
             .seomu-mini-list { list-style: none; margin: 0; padding: 0; }
             .seomu-mini-list li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #f0f0f1; font-size: 12.5px; }
             .seomu-mini-list li:last-child { border-bottom: none; }
@@ -530,6 +534,12 @@ function seomu_render_dashboard() {
                             <div class="seomu-kpi"><div class="seomu-kpi-label">Avg. Duration</div><div id="kpi-dur" class="seomu-kpi-val">-</div></div>
                             <div class="seomu-kpi"><div class="seomu-kpi-label">Bounce Rate</div><div id="kpi-bounce" class="seomu-kpi-val">-</div></div>
                         </div>
+                        <div class="seomu-chart-toolbar">
+                            <div class="seomu-chart-switch" role="group" aria-label="Mode Grafik">
+                                <button type="button" data-chart-mode="bar" class="is-active">Balok</button>
+                                <button type="button" data-chart-mode="line">Line</button>
+                            </div>
+                        </div>
                         <div id="seomu-an-chart" class="seomu-chart-box"><div style="text-align:center; padding-top:85px; color:#646970; font-size:12px;">Klik Refresh atau buka tab ini untuk memuat grafik...</div></div>
                         <div class="seomu-an-split">
                             <div class="seomu-card" style="margin-bottom:0;">
@@ -724,7 +734,9 @@ function seomu_render_dashboard() {
         $('#btn-ga4-test').click(function(e){ e.preventDefault(); $('#ga4-test-res').text('⏳ Menguji GA4...'); $.post(seomuAjaxUrl, {action:'seomu_ga4_test_connection', nonce:seomuNonce, property_id:$('#seomu_ga4_property_id').val(), sa_json:$('#seomu_ga4_sa_json').val()}, function(r){ $('#ga4-test-res').text((r.success?'✅ ':'❌ ')+r.data); seomuToast(r.data, r.success?'success':'error'); }); });
         function seomuFmtNum(v){ return (v===null||typeof v==='undefined') ? '—' : Number(v).toLocaleString('id-ID'); }
         function seomuFmtDur(s){ if(s===null||typeof s==='undefined') return '—'; s=Math.round(Number(s)); var m=Math.floor(s/60); var r=s%60; return m+'m '+r+'s'; }
-        function seomuRenderSvgChart(labels, views, users) {
+        window.seomuChartMode = 'bar';
+        function seomuRenderSvgChart(labels, views, users, mode) {
+            mode = mode || window.seomuChartMode || 'bar';
             var box = document.getElementById('seomu-an-chart'); if (!box) return;
             if (!labels || !labels.length) { box.innerHTML = '<div style="text-align:center;padding-top:85px;color:#646970;font-size:12px;">Belum ada data grafik.</div>'; return; }
             var w = Math.max(420, box.clientWidth - 20), h = 195, padL = 38, padR = 14, padT = 20, padB = 28;
@@ -752,21 +764,35 @@ function seomu_render_dashboard() {
                 }
             }
             var showLabels = (n <= 14);
-            for (var i = 0; i < n; i++) {
-                var center = cx(i);
-                addBar(center - barW - 2, views[i] || 0, '#2271b1', showLabels);
-                addBar(center + 2, users[i] || 0, '#059669', showLabels);
-            }
-            if (n > 1) {
-                function pts(arr){ return arr.map(function(val, i){ return cx(i).toFixed(1)+','+cy(val||0).toFixed(1); }).join(' '); }
-                var p1 = document.createElementNS(ns,'polyline'); p1.setAttribute('fill','none'); p1.setAttribute('stroke','#1d4ed8'); p1.setAttribute('stroke-width','2'); p1.setAttribute('points', pts(views)); svg.appendChild(p1);
-                var p2 = document.createElementNS(ns,'polyline'); p2.setAttribute('fill','none'); p2.setAttribute('stroke','#047857'); p2.setAttribute('stroke-width','1.8'); p2.setAttribute('stroke-dasharray','4 3'); p2.setAttribute('points', pts(users)); svg.appendChild(p2);
+            if (mode === 'bar') {
+                for (var i = 0; i < n; i++) {
+                    var center = cx(i);
+                    addBar(center - barW - 2, views[i] || 0, '#2271b1', showLabels);
+                    addBar(center + 2, users[i] || 0, '#059669', showLabels);
+                }
+            } else {
+                function addLine(arr, color, dashed) {
+                    if (n > 1) {
+                        var pts = arr.map(function(val, i){ return cx(i).toFixed(1)+','+cy(val||0).toFixed(1); }).join(' ');
+                        var pl = document.createElementNS(ns,'polyline'); pl.setAttribute('fill','none'); pl.setAttribute('stroke',color); pl.setAttribute('stroke-width','2.2'); if(dashed) pl.setAttribute('stroke-dasharray','4 3'); pl.setAttribute('points',pts); svg.appendChild(pl);
+                    }
+                    arr.forEach(function(val, i){
+                        var px = cx(i), py = cy(val||0);
+                        var dot = document.createElementNS(ns,'circle'); dot.setAttribute('cx',px); dot.setAttribute('cy',py); dot.setAttribute('r','4'); dot.setAttribute('fill',color); dot.setAttribute('stroke','#fff'); dot.setAttribute('stroke-width','1.5'); svg.appendChild(dot);
+                        if (showLabels && (val||0) > 0) {
+                            var vt = document.createElementNS(ns,'text'); vt.setAttribute('x',px); vt.setAttribute('y',Math.max(12,py-8)); vt.setAttribute('text-anchor','middle'); vt.setAttribute('font-size','10'); vt.setAttribute('font-weight','700'); vt.setAttribute('fill',color); vt.textContent=val; svg.appendChild(vt);
+                        }
+                    });
+                }
+                addLine(views, '#2271b1', false);
+                addLine(users, '#059669', true);
             }
             var every = Math.max(1, Math.ceil(n / 7));
             labels.forEach(function(lb, i){ if (i % every !== 0 && i !== n-1) return; var tx = document.createElementNS(ns,'text'); tx.setAttribute('x',cx(i)); tx.setAttribute('y',h-7); tx.setAttribute('text-anchor','middle'); tx.setAttribute('font-size','10'); tx.setAttribute('fill','#646970'); tx.textContent = lb; svg.appendChild(tx); });
             box.innerHTML = ''; box.appendChild(svg);
             var leg = document.createElement('div'); leg.style.cssText = 'display:flex;gap:14px;font-size:11px;color:#50575e;justify-content:flex-end;margin-top:-18px;padding-right:6px;';
-            leg.innerHTML = '<span><strong style="color:#2271b1;">■</strong> Pageviews</span><span><strong style="color:#059669;">■</strong> Users/Visitors</span>';
+            var sym = (mode === 'bar') ? '■' : '●';
+            leg.innerHTML = '<span><strong style="color:#2271b1;">' + sym + '</strong> Pageviews</span><span><strong style="color:#059669;">' + sym + '</strong> Users/Visitors</span>';
             box.appendChild(leg);
         }
         function seomuFillList(id, items, emptyMsg) {
@@ -834,6 +860,15 @@ function seomu_render_dashboard() {
         };
         $('#seomu-an-range').change(function(){ window.seomuLoadAnalytics(false); });
         $('#btn-an-refresh').click(function(e){ e.preventDefault(); window.seomuLoadAnalytics(true); });
+        $(document).on('click', '.seomu-chart-switch button[data-chart-mode]', function(){
+            var mode = $(this).attr('data-chart-mode');
+            window.seomuChartMode = mode;
+            $('.seomu-chart-switch button[data-chart-mode]').removeClass('is-active');
+            $(this).addClass('is-active');
+            if (window.seomuLastAnalytics && window.seomuLastAnalytics.chart) {
+                seomuRenderSvgChart(window.seomuLastAnalytics.chart.labels, window.seomuLastAnalytics.chart.views, window.seomuLastAnalytics.chart.users, mode);
+            }
+        });
         <?php if ( ( isset( $_GET['page'] ) && $_GET['page'] === 'seomu-analytics' ) || ( isset( $_GET['tab'] ) && $_GET['tab'] === 'analytics' ) ) : ?>
         seomuOpenTab(null, 'view-analytics');
         if (typeof window.seomuLoadAnalytics === 'function') window.seomuLoadAnalytics(false);
