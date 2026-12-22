@@ -390,3 +390,112 @@ add_action( 'wp_ajax_seomu_get_hybrid_analytics', function() {
         'Mode lokal aktif. Klik tombol Setting GA4 di kanan atas untuk menghubungkan statistik GA4 live.'
     ) );
 } );
+
+// =============================================================================
+// WP DASHBOARD WELCOME PANEL REPLACEMENT (Only when Analytics switch is ON)
+// =============================================================================
+add_action( 'wp_dashboard_setup', function() {
+    if ( ! get_option( 'seomu_enable_analytics' ) || ! current_user_can( 'manage_options' ) ) {
+        return;
+    }
+    remove_action( 'welcome_panel', 'wp_welcome_panel' );
+    add_action( 'welcome_panel', 'seomu_render_wp_welcome_analytics' );
+} );
+
+// Pastikan Welcome Panel tetap terlihat bagi admin saat Analytics aktif
+add_filter( 'get_user_metadata', function( $value, $object_id, $meta_key ) {
+    if ( $meta_key === 'show_welcome_panel' && is_admin() && get_option( 'seomu_enable_analytics' ) && current_user_can( 'manage_options' ) ) {
+        return 1;
+    }
+    return $value;
+}, 10, 3 );
+
+if ( ! function_exists( 'seomu_render_wp_welcome_analytics' ) ) {
+    function seomu_render_wp_welcome_analytics() {
+        $ajax_url = admin_url( 'admin-ajax.php' );
+        $nonce    = wp_create_nonce( 'seomu_nonce' );
+        $full_url = admin_url( 'admin.php?page=seomu-analytics' );
+        ?>
+        <div class="seomu-wp-dash" style="background:#fff; padding:18px 22px; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+            <style>
+                #welcome-panel.welcome-panel { background: #fff !important; border: 1px solid #dcdcde !important; border-radius: 6px !important; padding: 0 !important; }
+                #welcome-panel .welcome-panel-close { display: none !important; }
+                .seomu-wpd-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+                .seomu-wpd-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+                .seomu-wpd-title h2 { margin: 0; font-size: 16px; font-weight: 700; color: #1d2327; }
+                .seomu-wpd-badge { padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+                .seomu-wpd-badge.is-ga4 { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+                .seomu-wpd-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+                .seomu-wpd-kpi { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; padding: 9px 12px; }
+                .seomu-wpd-kpi small { display: block; font-size: 10.5px; text-transform: uppercase; color: #646970; font-weight: 600; }
+                .seomu-wpd-kpi strong { display: block; font-size: 18px; color: #1d2327; margin-top: 2px; }
+                .seomu-wpd-chart { width: 100%; height: 150px; border: 1px solid #f0f0f1; border-radius: 6px; background: #fcfcfd; padding: 6px; box-sizing: border-box; }
+                @media (max-width: 960px) { .seomu-wpd-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+            </style>
+            <div class="seomu-wpd-head">
+                <div class="seomu-wpd-title">
+                    <h2>📊 Statistik Website</h2>
+                    <span id="seomu-wpd-source" class="seomu-wpd-badge">Memuat...</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <select id="seomu-wpd-range" style="border-radius:6px; height:30px; font-size:12px;">
+                        <option value="7">7 Hari</option>
+                        <option value="30">30 Hari</option>
+                        <option value="90">90 Hari</option>
+                        <option value="all">All</option>
+                    </select>
+                    <a href="<?php echo esc_url( $full_url ); ?>" class="button button-primary" style="border-radius:6px; height:30px; line-height:28px;">Lihat Detail →</a>
+                </div>
+            </div>
+            <div class="seomu-wpd-kpis">
+                <div class="seomu-wpd-kpi"><small>Pageviews</small><strong id="wpd-pv">-</strong></div>
+                <div class="seomu-wpd-kpi"><small>Users / Visitors</small><strong id="wpd-uv">-</strong></div>
+                <div class="seomu-wpd-kpi"><small>Sessions</small><strong id="wpd-sess">-</strong></div>
+                <div class="seomu-wpd-kpi"><small>Avg. Duration</small><strong id="wpd-dur">-</strong></div>
+                <div class="seomu-wpd-kpi"><small>Bounce Rate</small><strong id="wpd-bounce">-</strong></div>
+            </div>
+            <div id="seomu-wpd-chart" class="seomu-wpd-chart"><div style="text-align:center; padding-top:58px; color:#646970; font-size:12px;">Memuat grafik statistik...</div></div>
+        </div>
+        <script>
+        jQuery(document).ready(function($){
+            var ajaxUrl = '<?php echo esc_url( $ajax_url ); ?>';
+            var nonce   = '<?php echo esc_js( $nonce ); ?>';
+            function fmtNum(v){ return (v===null||typeof v==='undefined') ? '—' : Number(v).toLocaleString('id-ID'); }
+            function fmtDur(s){ if(s===null||typeof s==='undefined') return '—'; s=Math.round(Number(s)); return Math.floor(s/60)+'m '+(s%60)+'s'; }
+            function renderChart(labels, views, users){
+                var box = document.getElementById('seomu-wpd-chart'); if (!box) return;
+                if (!labels || !labels.length) { box.innerHTML = '<div style="text-align:center;padding-top:58px;color:#646970;font-size:12px;">Belum ada data grafik.</div>'; return; }
+                var w = Math.max(420, box.clientWidth - 16), h = 134, padL = 34, padR = 12, padT = 10, padB = 22;
+                var maxV = Math.max(1, Math.max.apply(null, views.concat(users)));
+                var n = labels.length, stepX = n > 1 ? (w - padL - padR) / (n - 1) : 0;
+                function pts(arr){ return arr.map(function(val,i){ var x=padL+(n>1?i*stepX:(w-padL-padR)/2); var y=padT+(h-padT-padB)*(1-val/maxV); return x.toFixed(1)+','+y.toFixed(1); }).join(' '); }
+                var ns = 'http://www.w3.org/2000/svg';
+                var svg = document.createElementNS(ns,'svg'); svg.setAttribute('viewBox','0 0 '+w+' '+h); svg.setAttribute('style','width:100%;height:100%;display:block;');
+                [0,0.5,1].forEach(function(f){ var y=padT+(h-padT-padB)*(1-f); var ln=document.createElementNS(ns,'line'); ln.setAttribute('x1',padL); ln.setAttribute('x2',w-padR); ln.setAttribute('y1',y); ln.setAttribute('y2',y); ln.setAttribute('stroke','#e5e7eb'); svg.appendChild(ln); var tx=document.createElementNS(ns,'text'); tx.setAttribute('x',padL-6); tx.setAttribute('y',y+3); tx.setAttribute('text-anchor','end'); tx.setAttribute('font-size','9.5'); tx.setAttribute('fill','#646970'); tx.textContent=Math.round(maxV*f); svg.appendChild(tx); });
+                var p1=document.createElementNS(ns,'polyline'); p1.setAttribute('fill','none'); p1.setAttribute('stroke','#2271b1'); p1.setAttribute('stroke-width','2'); p1.setAttribute('points',pts(views)); svg.appendChild(p1);
+                var p2=document.createElementNS(ns,'polyline'); p2.setAttribute('fill','none'); p2.setAttribute('stroke','#059669'); p2.setAttribute('stroke-width','1.8'); p2.setAttribute('stroke-dasharray','4 3'); p2.setAttribute('points',pts(users)); svg.appendChild(p2);
+                var every = Math.max(1, Math.ceil(n / 7));
+                labels.forEach(function(lb,i){ if(i%every!==0 && i!==n-1) return; var x=padL+(n>1?i*stepX:(w-padL-padR)/2); var tx=document.createElementNS(ns,'text'); tx.setAttribute('x',x); tx.setAttribute('y',h-5); tx.setAttribute('text-anchor','middle'); tx.setAttribute('font-size','9.5'); tx.setAttribute('fill','#646970'); tx.textContent=lb; svg.appendChild(tx); });
+                box.innerHTML=''; box.appendChild(svg);
+            }
+            function loadWpd(){
+                $('#seomu-wpd-source').text('Memuat...').removeClass('is-ga4');
+                $.post(ajaxUrl, {action:'seomu_get_hybrid_analytics', nonce:nonce, range:$('#seomu-wpd-range').val(), refresh:0}, function(r){
+                    if (!r.success || !r.data) return;
+                    var d = r.data;
+                    $('#seomu-wpd-source').text(d.source==='ga4'?'GA4 Live':'Native Lokal').toggleClass('is-ga4', d.source==='ga4');
+                    $('#wpd-pv').text(fmtNum(d.kpis.pageviews));
+                    $('#wpd-uv').text(fmtNum(d.kpis.users));
+                    $('#wpd-sess').text(fmtNum(d.kpis.sessions));
+                    $('#wpd-dur').text(fmtDur(d.kpis.avg_dur));
+                    $('#wpd-bounce').text(d.kpis.bounce===null?'—':d.kpis.bounce+'%');
+                    renderChart(d.chart.labels, d.chart.views, d.chart.users);
+                });
+            }
+            $('#seomu-wpd-range').change(loadWpd);
+            loadWpd();
+        });
+        </script>
+        <?php
+    }
+}
