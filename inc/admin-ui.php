@@ -136,7 +136,7 @@ function seomu_render_dashboard() {
             .seomu-modal p { margin: 0 0 16px; font-size: 13px; color: #50575e; line-height: 1.45; }
             .seomu-modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
             .seomu-toast-stack { position: fixed; right: 20px; bottom: 24px; z-index: 100200; display: flex; flex-direction: column; gap: 6px; max-width: 320px; pointer-events: none; }
-            .seomu-toast { pointer-events: auto; padding: 10px 14px; border-radius: 6px; border: 1px solid #dcdcde; background: #fff; color: #1d2327; font-size: 12.5px; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+            .seomu-toast { pointer-events: auto; padding: 10px 14px; border-radius: 6px; border: 1px solid #dcdcde; background: #fff; color: #1d2327; font-size: 12.5px; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,0.12); overflow-wrap: anywhere; word-break: break-word; }
             .seomu-toast.is-success { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
             .seomu-toast.is-error { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
             .seomu-toast.is-warning { background: #fffbeb; border-color: #fde68a; color: #b45309; }
@@ -169,8 +169,10 @@ function seomu_render_dashboard() {
             .seomu-mini-list { list-style: none; margin: 0; padding: 0; }
             .seomu-mini-list li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #f0f0f1; font-size: 12.5px; }
             .seomu-mini-list li:last-child { border-bottom: none; }
-            .seomu-ga-modal { max-width: 580px; width: 100%; max-height: 90vh; overflow-y: auto; }
-            .seomu-ga-modal .form-table th { width: 165px; }
+            .seomu-ga-modal { max-width: 580px; width: 100%; max-height: 90vh; overflow-y: auto; overflow-x: hidden; }
+            .seomu-ga-modal .form-table { table-layout: fixed; width: 100%; }
+            .seomu-ga-modal .form-table th { width: 155px; }
+            .seomu-ga-modal .form-table td, .seomu-ga-modal .desc-text, #ga4-test-res { overflow-wrap: anywhere; word-break: break-word; min-width: 0; }
             .seomu-ga-modal-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f0f0f1; padding-bottom: 10px; margin-bottom: 12px; }
             .seomu-ga-modal-head h4 { margin: 0; }
             .seomu-wrap.is-standalone-analytics .seomu-header,
