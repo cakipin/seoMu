@@ -457,7 +457,7 @@ if ( ! function_exists( 'seomu_render_wp_welcome_analytics' ) ) {
                 <div class="seomu-wpd-kpi"><small>Avg. Duration</small><strong id="wpd-dur">-</strong></div>
                 <div class="seomu-wpd-kpi"><small>Bounce Rate</small><strong id="wpd-bounce">-</strong></div>
             </div>
-            <div style="display:flex; justify-content:flex-end; margin-bottom:6px;"><div class="seomu-wpd-switch" role="group" aria-label="Mode Grafik"><button type="button" data-wpd-mode="bar" class="is-active">Balok</button><button type="button" data-wpd-mode="line">Line</button></div></div>
+            <div style="display:flex; justify-content:flex-end; margin-bottom:6px;"><div class="seomu-wpd-switch" role="group" aria-label="Mode Grafik"><button type="button" data-wpd-mode="bar" class="is-active">Bar</button><button type="button" data-wpd-mode="line">Line</button></div></div>
             <div id="seomu-wpd-chart" class="seomu-wpd-chart"><div style="text-align:center; padding-top:58px; color:#646970; font-size:12px;">Memuat grafik statistik...</div></div>
         </div>
         <script>

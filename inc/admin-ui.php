@@ -536,7 +536,7 @@ function seomu_render_dashboard() {
                         </div>
                         <div class="seomu-chart-toolbar">
                             <div class="seomu-chart-switch" role="group" aria-label="Mode Grafik">
-                                <button type="button" data-chart-mode="bar" class="is-active">Balok</button>
+                                <button type="button" data-chart-mode="bar" class="is-active">Bar</button>
                                 <button type="button" data-chart-mode="line">Line</button>
                             </div>
                         </div>
