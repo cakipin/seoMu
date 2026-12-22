@@ -1,0 +1,8 @@
+.DS_Store
+*.bak
+*.php-old
+*.zip
+*.log
+.env
+.env.*
+node_modules/

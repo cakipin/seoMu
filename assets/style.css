@@ -1,0 +1,838 @@
+/* ============================================================================
+   SEOMu Pro — Clean Admin Design System (Semantic Tokens & 8-pt Grid)
+   ============================================================================ */
+
+.seomu-wrap {
+    --seomu-bg: #f8fafc;
+    --seomu-surface: #ffffff;
+    --seomu-surface-muted: #f1f5f9;
+    --seomu-surface-hover: #f8fafc;
+    --seomu-border: #e2e8f0;
+    --seomu-border-strong: #cbd5e1;
+    --seomu-text-primary: #0f172a;
+    --seomu-text-secondary: #475569;
+    --seomu-text-muted: #64748b;
+    --seomu-accent: #1d4ed8;
+    --seomu-accent-hover: #1e40af;
+    --seomu-accent-soft: #eff6ff;
+    --seomu-success: #047857;
+    --seomu-success-soft: #ecfdf5;
+    --seomu-success-border: #a7f3d0;
+    --seomu-danger: #b91c1c;
+    --seomu-danger-soft: #fef2f2;
+    --seomu-danger-border: #fecaca;
+    --seomu-warning: #b45309;
+    --seomu-warning-soft: #fffbeb;
+    --seomu-warning-border: #fde68a;
+    --seomu-radius-sm: 6px;
+    --seomu-radius-md: 10px;
+    --seomu-radius-lg: 14px;
+    --seomu-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --seomu-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
+    --seomu-console-bg: #0f172a;
+    --seomu-console-text: #86efac;
+
+    max-width: 1180px;
+    margin: 20px auto 32px;
+    background: var(--seomu-surface);
+    border: 1px solid var(--seomu-border);
+    border-radius: var(--seomu-radius-lg);
+    box-shadow: var(--seomu-shadow-sm);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    color: var(--seomu-text-primary);
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.seomu-wrap *,
+.seomu-wrap *::before,
+.seomu-wrap *::after {
+    box-sizing: border-box;
+}
+
+/* Header */
+.seomu-header {
+    padding: 20px 28px;
+    border-bottom: 1px solid var(--seomu-border);
+    background: var(--seomu-surface);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.seomu-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.seomu-brand-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--seomu-radius-md);
+    background: var(--seomu-accent-soft);
+    color: var(--seomu-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid var(--seomu-border);
+}
+
+.seomu-brand-icon .dashicons {
+    font-size: 22px;
+    width: 22px;
+    height: 22px;
+}
+
+.seomu-header h1 {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.25;
+    font-weight: 700;
+    color: var(--seomu-text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.seomu-version-tag {
+    background: var(--seomu-accent-soft);
+    color: var(--seomu-accent);
+    border: 1px solid var(--seomu-border);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+.seomu-credit-tag {
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--seomu-text-muted);
+}
+
+.seomu-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Primary & Secondary Buttons */
+.seomu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 0 16px;
+    border-radius: var(--seomu-radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    text-decoration: none;
+    border: 1px solid var(--seomu-border-strong);
+    background: var(--seomu-surface);
+    color: var(--seomu-text-primary);
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    white-space: nowrap;
+}
+
+.seomu-btn:hover {
+    background: var(--seomu-surface-muted);
+    border-color: var(--seomu-border-strong);
+    color: var(--seomu-text-primary);
+}
+
+.seomu-btn:active {
+    transform: scale(0.98);
+}
+
+.seomu-btn:focus-visible,
+.seomu-tab-btn:focus-visible,
+.seomu-input:focus-visible,
+.seomu-select:focus-visible {
+    outline: 2px solid var(--seomu-accent);
+    outline-offset: 2px;
+}
+
+.seomu-btn-primary {
+    background: var(--seomu-accent);
+    border-color: var(--seomu-accent);
+    color: var(--seomu-surface);
+}
+
+.seomu-btn-primary:hover {
+    background: var(--seomu-accent-hover);
+    border-color: var(--seomu-accent-hover);
+    color: var(--seomu-surface);
+}
+
+.seomu-btn-danger {
+    background: var(--seomu-danger);
+    border-color: var(--seomu-danger);
+    color: var(--seomu-surface);
+}
+
+.seomu-btn-danger:hover {
+    opacity: 0.92;
+    color: var(--seomu-surface);
+}
+
+.seomu-btn-sm {
+    min-height: 32px;
+    padding: 0 12px;
+    font-size: 12px;
+}
+
+.seomu-btn-lg {
+    min-height: 42px;
+    padding: 0 20px;
+    font-size: 13px;
+}
+
+.seomu-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.seomu-btn .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    line-height: 16px;
+}
+
+/* Tab Bar */
+.seomu-tabs {
+    display: flex;
+    align-items: stretch;
+    background: var(--seomu-bg);
+    border-bottom: 1px solid var(--seomu-border);
+    padding: 0 20px;
+    gap: 4px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.seomu-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 16px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--seomu-text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.seomu-tab-btn .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    line-height: 16px;
+}
+
+.seomu-tab-btn:hover {
+    color: var(--seomu-accent);
+    background: rgba(29, 78, 216, 0.04);
+}
+
+.seomu-tab-btn.active {
+    color: var(--seomu-accent);
+    border-bottom-color: var(--seomu-accent);
+    background: var(--seomu-surface);
+}
+
+/* Main Content Area */
+.seomu-content-wrap {
+    padding: 28px;
+    background: var(--seomu-bg);
+    min-height: 460px;
+}
+
+.seomu-tab-pane {
+    display: none;
+}
+
+.seomu-tab-pane.active {
+    display: block;
+    animation: seomuFadeIn 0.2s ease;
+}
+
+@keyframes seomuFadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.seomu-section-head {
+    margin-bottom: 20px;
+}
+
+.seomu-section-head h2 {
+    margin: 0 0 4px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--seomu-text-primary);
+}
+
+.seomu-section-head p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--seomu-text-secondary);
+}
+
+/* Dashboard 3x2 Status Grid (Zero Orphan Cards) */
+.seomu-status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.seomu-status-card {
+    background: var(--seomu-surface);
+    border: 1px solid var(--seomu-border);
+    border-radius: var(--seomu-radius-md);
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    box-shadow: var(--seomu-shadow-sm);
+}
+
+.seomu-status-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--seomu-radius-md);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: var(--seomu-surface-muted);
+    color: var(--seomu-text-secondary);
+}
+
+.seomu-status-icon.is-ok {
+    background: var(--seomu-success-soft);
+    color: var(--seomu-success);
+}
+
+.seomu-status-icon.is-accent {
+    background: var(--seomu-accent-soft);
+    color: var(--seomu-accent);
+}
+
+.seomu-status-icon .dashicons {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    line-height: 20px;
+}
+
+.seomu-status-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.seomu-status-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--seomu-text-muted);
+    margin-bottom: 4px;
+}
+
+.seomu-status-value {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--seomu-text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.seomu-status-value.on {
+    color: var(--seomu-success);
+}
+
+.seomu-status-value.off {
+    color: var(--seomu-text-muted);
+}
+
+/* Cards */
+.seomu-card {
+    background: var(--seomu-surface);
+    border: 1px solid var(--seomu-border);
+    border-radius: var(--seomu-radius-md);
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: var(--seomu-shadow-sm);
+}
+
+.seomu-card:last-child {
+    margin-bottom: 0;
+}
+
+.seomu-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--seomu-border);
+    flex-wrap: wrap;
+}
+
+.seomu-card h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--seomu-text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.seomu-card h3 .dashicons {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    color: var(--seomu-accent);
+}
+
+.seomu-card-subtitle {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--seomu-text-muted);
+}
+
+.seomu-quicklinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Grouped Feature Switches (Equal Height 2-Col Grid) */
+.seomu-feature-group {
+    margin-bottom: 24px;
+}
+
+.seomu-feature-group:last-child {
+    margin-bottom: 0;
+}
+
+.seomu-group-title {
+    margin: 0 0 12px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--seomu-text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.seomu-toggle-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.seomu-toggle-item {
+    background: var(--seomu-surface);
+    border: 1px solid var(--seomu-border);
+    border-radius: var(--seomu-radius-md);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.seomu-toggle-item:hover {
+    border-color: var(--seomu-border-strong);
+}
+
+.seomu-toggle-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.seomu-toggle-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--seomu-text-primary);
+    line-height: 1.35;
+}
+
+.seomu-toggle-desc {
+    margin: 4px 0 0;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--seomu-text-muted);
+}
+
+.seomu-toggle-footer {
+    border-top: 1px dashed var(--seomu-border);
+    padding-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Switch Control */
+.seomu-switch {
+    position: relative;
+    display: inline-block;
+    width: 42px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.seomu-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.seomu-slider {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    background-color: var(--seomu-border-strong);
+    border-radius: 999px;
+    transition: background-color 0.2s ease;
+}
+
+.seomu-slider::before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: var(--seomu-surface);
+    border-radius: 50%;
+    transition: transform 0.2s ease;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.2);
+}
+
+.seomu-switch input:checked + .seomu-slider {
+    background-color: var(--seomu-accent);
+}
+
+.seomu-switch input:checked + .seomu-slider::before {
+    transform: translateX(18px);
+}
+
+/* Form Layout */
+.seomu-form-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.seomu-form-table tr + tr th,
+.seomu-form-table tr + tr td {
+    border-top: 1px solid var(--seomu-border);
+}
+
+.seomu-form-table th {
+    width: 220px;
+    text-align: left;
+    vertical-align: top;
+    padding: 16px 16px 16px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--seomu-text-primary);
+}
+
+.seomu-form-table td {
+    padding: 14px 0;
+    vertical-align: top;
+}
+
+.seomu-input,
+.seomu-select {
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 12px;
+    border: 1px solid var(--seomu-border-strong);
+    border-radius: var(--seomu-radius-sm);
+    font-size: 13px;
+    color: var(--seomu-text-primary);
+    background: var(--seomu-surface);
+    transition: border-color 0.15s ease;
+}
+
+.seomu-input:focus,
+.seomu-select:focus {
+    border-color: var(--seomu-accent);
+    outline: none;
+}
+
+.seomu-input[readonly] {
+    background: var(--seomu-surface-muted);
+    color: var(--seomu-text-secondary);
+}
+
+.seomu-code-box {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.seomu-inline-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.seomu-inline-row .seomu-input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.seomu-desc {
+    margin: 6px 0 0;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--seomu-text-muted);
+}
+
+.seomu-badge-encrypted {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 6px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--seomu-success-soft);
+    border: 1px solid var(--seomu-success-border);
+    color: var(--seomu-success);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.seomu-inline-status {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--seomu-text-secondary);
+}
+
+.seomu-verify-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--seomu-accent);
+    text-decoration: none;
+    font-weight: 600;
+    word-break: break-all;
+}
+
+.seomu-verify-link:hover {
+    text-decoration: underline;
+}
+
+/* Console Log & Looker */
+.seomu-console-log {
+    background: var(--seomu-console-bg);
+    color: var(--seomu-console-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    padding: 16px;
+    height: 240px;
+    overflow-y: auto;
+    border-radius: var(--seomu-radius-md);
+    margin-top: 16px;
+}
+
+.seomu-table-scroll {
+    max-height: 360px;
+    overflow: auto;
+    border: 1px solid var(--seomu-border);
+    border-radius: var(--seomu-radius-sm);
+}
+
+.seomu-empty-state {
+    text-align: center;
+    padding: 28px 16px;
+    color: var(--seomu-text-muted);
+    font-size: 13px;
+}
+
+.seomu-looker-container {
+    position: relative;
+    width: 100%;
+    height: 0;
+    padding-bottom: 60%;
+    border: 1px solid var(--seomu-border);
+    border-radius: var(--seomu-radius-md);
+    background: var(--seomu-surface-muted);
+    overflow: hidden;
+    margin-top: 16px;
+}
+
+.seomu-looker-container iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* In-System Confirmation Modal (Replaces native confirm/alert) */
+.seomu-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100100;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(2px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.seomu-modal-backdrop.is-open {
+    display: flex;
+}
+
+.seomu-modal {
+    width: 100%;
+    max-width: 420px;
+    background: var(--seomu-surface);
+    border: 1px solid var(--seomu-border);
+    border-radius: var(--seomu-radius-lg);
+    padding: 24px;
+    box-shadow: var(--seomu-shadow-md);
+}
+
+.seomu-modal h4 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--seomu-text-primary);
+}
+
+.seomu-modal p {
+    margin: 0 0 20px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--seomu-text-secondary);
+}
+
+.seomu-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* Floating Toast Stack */
+.seomu-toast-stack {
+    position: fixed;
+    right: 20px;
+    bottom: 24px;
+    z-index: 100200;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 340px;
+    pointer-events: none;
+}
+
+.seomu-toast {
+    pointer-events: auto;
+    padding: 12px 16px;
+    border-radius: var(--seomu-radius-md);
+    border: 1px solid var(--seomu-border);
+    background: var(--seomu-surface);
+    color: var(--seomu-text-primary);
+    box-shadow: var(--seomu-shadow-md);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    animation: seomuFadeIn 0.2s ease;
+}
+
+.seomu-toast.is-success {
+    background: var(--seomu-success-soft);
+    border-color: var(--seomu-success-border);
+    color: var(--seomu-success);
+}
+
+.seomu-toast.is-error {
+    background: var(--seomu-danger-soft);
+    border-color: var(--seomu-danger-border);
+    color: var(--seomu-danger);
+}
+
+.seomu-toast.is-warning {
+    background: var(--seomu-warning-soft);
+    border-color: var(--seomu-warning-border);
+    color: var(--seomu-warning);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 960px) {
+    .seomu-status-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .seomu-header,
+    .seomu-content-wrap {
+        padding: 18px;
+    }
+
+    .seomu-tabs {
+        padding: 0 12px;
+    }
+
+    .seomu-toggle-grid,
+    .seomu-status-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .seomu-form-table,
+    .seomu-form-table tbody,
+    .seomu-form-table tr,
+    .seomu-form-table th,
+    .seomu-form-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .seomu-form-table th {
+        padding: 12px 0 6px;
+        border-top: none !important;
+    }
+
+    .seomu-form-table td {
+        padding: 0 0 14px;
+        border-top: none !important;
+    }
+}
