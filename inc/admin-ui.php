@@ -196,17 +196,17 @@ function seomu_render_dashboard() {
                 <div>
                     <h1>🚀 SEOMu Pro <span class="version-tag">v<?php echo esc_html( defined('SEOMU_VERSION') ? SEOMU_VERSION : '0.1.0' ); ?></span></h1>
                     <div class="credit-tag">Developed by <a href="javascript:void(0)" onclick="seomuOpenTab(null, 'view-readme')">Cak iPin LabMu</a></div>
-                    <div><a href="javascript:void(0)" class="credit-readme-link" onclick="seomuOpenTab(null, 'view-readme')">📖 Readme &amp; Panduan</a></div>
+                    <div><a href="javascript:void(0)" class="credit-readme-link" onclick="seomuOpenTab(null, 'view-readme')">📖 Readme &amp; Guide</a></div>
                 </div>
                 <p class="submit" style="margin:0; padding:0;">
-                    <input type="submit" name="submit" id="submit" class="button button-primary btn-large" value="💾 Simpan Semua Perubahan">
+                    <input type="submit" name="submit" id="submit" class="button button-primary btn-large" value="💾 Save All Changes">
                 </p>
             </div>
 
             <div class="seomu-tabs">
                 <button type="button" class="seomu-tab-btn active" onclick="seomuOpenTab(event, 'view-dashboard')"><span class="dashicons dashicons-chart-area"></span> Dashboard</button>
                 <button type="button" class="seomu-tab-btn" data-seomu-tab-btn="view-analytics" onclick="seomuOpenTab(event, 'view-analytics'); seomuLoadAnalytics(false);"><span class="dashicons dashicons-chart-bar"></span> Analytics</button>
-                <button type="button" class="seomu-tab-btn" onclick="seomuOpenTab(event, 'view-features')"><span class="dashicons dashicons-controls-play"></span> Fitur</button>
+                <button type="button" class="seomu-tab-btn" onclick="seomuOpenTab(event, 'view-features')"><span class="dashicons dashicons-controls-play"></span> Features</button>
                 <button type="button" class="seomu-tab-btn" data-seomu-tab-btn="view-ai" onclick="seomuOpenTab(event, 'view-ai')"><span class="dashicons dashicons-superhero"></span> AI Config</button>
                 <button type="button" class="seomu-tab-btn" data-seomu-tab-btn="view-cf" onclick="seomuOpenTab(event, 'view-cf')"><span class="dashicons dashicons-cloud"></span> Cloudflare</button>
                 <button type="button" class="seomu-tab-btn" data-seomu-tab-btn="view-img" onclick="seomuOpenTab(event, 'view-img')"><span class="dashicons dashicons-format-image"></span> Image SEO</button>
@@ -219,15 +219,15 @@ function seomu_render_dashboard() {
                 <!-- TAB 1: DASHBOARD -->
                 <div id="view-dashboard" class="seomu-tab-pane active">
                     <div style="margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #f0f0f1;">
-                        <h3 style="margin:0 0 2px; font-size:15px; color:#1d2327;">🚀 Status Plugin</h3>
-                        <p style="margin:0; font-size:12px; color:#646970;">Ringkasan konfigurasi aktif SEOMu Pro.</p>
+                        <h3 style="margin:0 0 2px; font-size:15px; color:#1d2327;">🚀 Plugin Status</h3>
+                        <p style="margin:0; font-size:12px; color:#646970;">Overview of active SEOMu Pro configuration.</p>
                     </div>
 
                     <div class="dash-status-grid">
                         <div class="dash-status-card">
                             <div class="dsc-icon">🎛️</div>
                             <div class="dsc-info">
-                                <h4>Fitur Aktif</h4>
+                                <h4>Features Aktif</h4>
                                 <div class="dsc-val"><?php echo intval( $active_count ); ?> / <?php echo count( $feat_keys ); ?></div>
                             </div>
                         </div>
@@ -242,36 +242,36 @@ function seomu_render_dashboard() {
                             <div class="dsc-icon">☁️</div>
                             <div class="dsc-info">
                                 <h4>Cloudflare</h4>
-                                <div class="dsc-val <?php echo $cf_set ? 'on' : 'off'; ?>"><?php echo $cf_set ? 'Terhubung ✓' : 'Belum diset'; ?></div>
+                                <div class="dsc-val <?php echo $cf_set ? 'on' : 'off'; ?>"><?php echo $cf_set ? 'Connected ✓' : 'Not set'; ?></div>
                             </div>
                         </div>
                         <div class="dash-status-card">
                             <div class="dsc-icon">⚡</div>
                             <div class="dsc-info">
                                 <h4>IndexNow</h4>
-                                <div class="dsc-val <?php echo $indexnow_key !== '' ? 'on' : 'off'; ?>"><?php echo $indexnow_key !== '' ? 'Key Tersimpan ✓' : 'Belum diset'; ?></div>
+                                <div class="dsc-val <?php echo $indexnow_key !== '' ? 'on' : 'off'; ?>"><?php echo $indexnow_key !== '' ? 'Key Saved ✓' : 'Not set'; ?></div>
                             </div>
                         </div>
                         <div class="dash-status-card">
                             <div class="dsc-icon">🔗</div>
                             <div class="dsc-info">
                                 <h4>Auto Internal Links</h4>
-                                <div class="dsc-val <?php echo get_option('seomu_enable_interlinks') ? 'on' : 'off'; ?>"><?php echo get_option('seomu_enable_interlinks') ? 'Aktif ✓' : 'Nonaktif'; ?></div>
+                                <div class="dsc-val <?php echo get_option('seomu_enable_interlinks') ? 'on' : 'off'; ?>"><?php echo get_option('seomu_enable_interlinks') ? 'Active ✓' : 'Inactive'; ?></div>
                             </div>
                         </div>
                         <div class="dash-status-card">
                             <div class="dsc-icon">🕵️</div>
                             <div class="dsc-info">
                                 <h4>404 Monitor</h4>
-                                <div class="dsc-val <?php echo get_option('seomu_enable_404') ? 'on' : 'off'; ?>"><?php echo get_option('seomu_enable_404') ? 'Aktif (' . intval( $log_count ) . ' log)' : 'Nonaktif'; ?></div>
+                                <div class="dsc-val <?php echo get_option('seomu_enable_404') ? 'on' : 'off'; ?>"><?php echo get_option('seomu_enable_404') ? 'Active (' . intval( $log_count ) . ' log)' : 'Inactive'; ?></div>
                             </div>
                         </div>
                     </div>
 
                     <div class="seomu-card">
-                        <h3>⚡ Akses Cepat</h3>
+                        <h3>⚡ Quick Access</h3>
                         <div class="dash-quicklinks">
-                            <a href="javascript:void(0)" onclick="seomuOpenTab(event,'view-features')" class="button button-secondary"><span class="dashicons dashicons-controls-play"></span> Kelola Fitur</a>
+                            <a href="javascript:void(0)" onclick="seomuOpenTab(event,'view-features')" class="button button-secondary"><span class="dashicons dashicons-controls-play"></span> Kelola Features</a>
                             <a href="javascript:void(0)" data-seomu-quick="view-ai" onclick="seomuOpenTab(event,'view-ai')" class="button button-secondary"><span class="dashicons dashicons-superhero"></span> AI Config</a>
                             <a href="javascript:void(0)" data-seomu-quick="view-cf" onclick="seomuOpenTab(event,'view-cf')" class="button button-secondary"><span class="dashicons dashicons-cloud"></span> Cloudflare</a>
                             <a href="javascript:void(0)" data-seomu-quick="view-img" onclick="seomuOpenTab(event,'view-img')" class="button button-secondary"><span class="dashicons dashicons-format-image"></span> Image SEO</a>
@@ -294,16 +294,16 @@ function seomu_render_dashboard() {
                                 'seomu_enable_tags'            => 'Auto Post Tags',
                                 'seomu_enable_rewrite'         => 'Editor: Rewrite Tools',
                                 'seomu_enable_watermark'       => 'Image Watermark',
-                                'seomu_enable_webp'            => 'Auto Convert JPG/PNG ke WebP',
+                                'seomu_enable_webp'            => 'Auto Convert JPG/PNG to WebP',
                                 'seomu_enable_cf_auto'         => 'Cloudflare Auto Purge',
                                 'seomu_enable_interlinks'      => 'Auto Internal Links (Manual)',
                                 'seomu_enable_autolink_titles' => 'Smart Link to Titles (Auto)',
                                 'seomu_enable_silo_interlinks' => 'Silo Mode (Category Strict)',
                                 'seomu_enable_indexnow'        => 'IndexNow Pinging',
                                 'seomu_enable_404'             => '404 Error Monitor',
-                                'seomu_enable_redirect'        => 'Auto 301 Redirect (Ganti Slug)',
+                                'seomu_enable_redirect'        => 'Auto 301 Redirect (Slug Change)',
                                 'seomu_enable_bulk_tools'      => 'Bulk Tools',
-                                'seomu_enable_analytics'       => 'Analytics Dashboard (GA4/Lokal)',
+                                'seomu_enable_analytics'       => 'Analytics Dashboard (GA4/Local)',
                                 'seomu_enable_seo_head'        => 'Standalone Head SEO (Title/Meta/Canonical)',
                                 'seomu_enable_og_tags'         => 'OpenGraph & Twitter Card (Share Medsos)',
                                 'seomu_enable_schema'          => 'Schema.org JSON-LD (Rich Results)',
@@ -334,7 +334,7 @@ function seomu_render_dashboard() {
                 <!-- TAB 3: AI CONFIG -->
                 <div id="view-ai" class="seomu-tab-pane">
                     <div class="seomu-card">
-                        <h3>🤖 Konfigurasi Mesin AI</h3>
+                        <h3>🤖 AI Engine Configuration</h3>
                         <table class="form-table">
                             <tr>
                                 <th>Provider AI</th>
@@ -349,16 +349,16 @@ function seomu_render_dashboard() {
                                 <th>Gemini API Keys</th>
                                 <td>
                                     <?php $gem_set = seomu_has_secret('seomu_gemini_api_key'); ?>
-                                    <textarea name="seomu_gemini_api_key" rows="3" class="seomu-input code-box" placeholder="<?php echo $gem_set ? '•••••••• Tersimpan &amp; Terenkripsi (kosongkan jika tidak diubah)' : 'Tempel 1 API key per baris'; ?>"></textarea>
-                                    <p class="desc-text"><?php echo $gem_set ? '<strong style="color:#059669;">✓ Tersimpan &amp; Terenkripsi (AES-256-GCM).</strong> ' : ''; ?>Satu key per baris (rotasi otomatis).</p>
+                                    <textarea name="seomu_gemini_api_key" rows="3" class="seomu-input code-box" placeholder="<?php echo $gem_set ? '•••••••• Saved &amp; Encrypted (leave blank to keep)' : 'Paste 1 API key per line'; ?>"></textarea>
+                                    <p class="desc-text"><?php echo $gem_set ? '<strong style="color:#059669;">✓ Saved &amp; Encrypted (AES-256-GCM).</strong> ' : ''; ?>One key per line (automatic rotation).</p>
                                 </td>
                             </tr>
                             <tr id="row-groq" style="display:none;">
                                 <th>Groq API Key</th>
                                 <td>
                                     <?php $groq_set = seomu_has_secret('seomu_groq_api_key'); ?>
-                                    <input type="password" name="seomu_groq_api_key" value="" class="seomu-input" placeholder="<?php echo $groq_set ? '•••••••• Tersimpan &amp; Terenkripsi (kosongkan jika tidak diubah)' : 'gsk_...'; ?>" autocomplete="new-password">
-                                    <?php if ( $groq_set ) : ?><p class="desc-text" style="color:#059669;"><strong>✓ Tersimpan &amp; Terenkripsi (AES-256-GCM).</strong> Kosongkan jika tidak diubah.</p><?php endif; ?>
+                                    <input type="password" name="seomu_groq_api_key" value="" class="seomu-input" placeholder="<?php echo $groq_set ? '•••••••• Saved &amp; Encrypted (leave blank to keep)' : 'gsk_...'; ?>" autocomplete="new-password">
+                                    <?php if ( $groq_set ) : ?><p class="desc-text" style="color:#059669;"><strong>✓ Saved &amp; Encrypted (AES-256-GCM).</strong> Leave blank to keep current key.</p><?php endif; ?>
                                 </td>
                             </tr>
                             <tr>
@@ -366,7 +366,7 @@ function seomu_render_dashboard() {
                                 <td>
                                     <div class="seomu-inline-row">
                                         <input type="text" name="seomu_ai_model" id="ai_model_input" value="<?php echo esc_attr( get_option('seomu_ai_model', 'gemini-2.0-flash-exp') ); ?>" class="seomu-input" style="max-width:300px;">
-                                        <button type="button" id="btn-scan" class="button button-secondary">📡 Test Koneksi</button>
+                                        <button type="button" id="btn-scan" class="button button-secondary">📡 Test Connection</button>
                                     </div>
                                     <div id="scan-res" style="margin-top:6px; font-weight:bold; font-size:12px;"></div>
                                 </td>
@@ -388,15 +388,15 @@ function seomu_render_dashboard() {
                                 <th>API Token</th>
                                 <td>
                                     <?php $cf_tok_set = seomu_has_secret('seomu_cf_api_token'); ?>
-                                    <input type="password" name="seomu_cf_api_token" id="cf_token" value="" class="seomu-input" placeholder="<?php echo $cf_tok_set ? '•••••••• Tersimpan &amp; Terenkripsi (kosongkan jika tidak diubah)' : 'Masukkan Cloudflare API Token'; ?>" autocomplete="new-password">
-                                    <?php if ( $cf_tok_set ) : ?><p class="desc-text" style="color:#059669;"><strong>✓ Tersimpan &amp; Terenkripsi (AES-256-GCM).</strong> Kosongkan jika tidak diubah.</p><?php endif; ?>
+                                    <input type="password" name="seomu_cf_api_token" id="cf_token" value="" class="seomu-input" placeholder="<?php echo $cf_tok_set ? '•••••••• Saved &amp; Encrypted (leave blank to keep)' : 'Enter Cloudflare API Token'; ?>" autocomplete="new-password">
+                                    <?php if ( $cf_tok_set ) : ?><p class="desc-text" style="color:#059669;"><strong>✓ Saved &amp; Encrypted (AES-256-GCM).</strong> Leave blank to keep current key.</p><?php endif; ?>
                                 </td>
                             </tr>
                             <tr>
-                                <th>Aksi</th>
+                                <th>Actions</th>
                                 <td>
                                     <div class="seomu-inline-row">
-                                        <button type="button" id="btn-cf-test" class="button button-secondary">📡 Test Koneksi</button>
+                                        <button type="button" id="btn-cf-test" class="button button-secondary">📡 Test Connection</button>
                                         <button type="button" id="btn-cf-purge" class="button button-primary">🧹 Purge Cache</button>
                                     </div>
                                     <div id="cf-msg" style="margin-top:8px; font-size:12.5px;"></div>
@@ -412,10 +412,10 @@ function seomu_render_dashboard() {
                         <h3>⚡ WebP Converter</h3>
                         <table class="form-table">
                             <tr>
-                                <th>Kualitas WebP (%)</th>
+                                <th>WebP Quality (%)</th>
                                 <td>
                                     <input type="number" name="seomu_webp_quality" min="10" max="100" value="<?php echo esc_attr( get_option('seomu_webp_quality', 82) ); ?>" class="seomu-input" style="max-width:120px;">
-                                    <p class="desc-text">Rekomendasi: 75–85% (default 82%). Aktifkan toggle <strong>Auto Convert JPG/PNG ke WebP</strong> di tab Fitur. File asli dihapus otomatis setelah sukses.</p>
+                                    <p class="desc-text">Rekomendasi: 75–85% (default 82%). Aktifkan toggle <strong>Auto Convert JPG/PNG to WebP</strong> di tab Features. File asli dihapus otomatis setelah sukses.</p>
                                 </td>
                             </tr>
                         </table>
@@ -425,7 +425,7 @@ function seomu_render_dashboard() {
                         <table class="form-table">
                             <tr><th>Caption Prefix</th><td><input type="text" name="seomu_img_prefix" value="<?php echo esc_attr( get_option('seomu_img_prefix') ); ?>" class="seomu-input"></td></tr>
                             <tr><th>Caption Suffix</th><td><input type="text" name="seomu_img_suffix" value="<?php echo esc_attr( get_option('seomu_img_suffix') ); ?>" class="seomu-input"></td></tr>
-                            <tr><th>Default OG Image</th><td><input type="url" name="seomu_default_og_image" value="<?php echo esc_attr( get_option('seomu_default_og_image') ); ?>" class="seomu-input" placeholder="https://domainanda.com/og-default.jpg"><p class="desc-text">Dipakai saat share medsos bila artikel tidak memiliki gambar. Disarankan JPG/PNG 1200×630 agar aman di WhatsApp.</p></td></tr>
+                            <tr><th>Default OG Image</th><td><input type="url" name="seomu_default_og_image" value="<?php echo esc_attr( get_option('seomu_default_og_image') ); ?>" class="seomu-input" placeholder="https://domainanda.com/og-default.jpg"><p class="desc-text">Used for social shares when a post has no image. JPG/PNG 1200×630 is recommended for WhatsApp.</p></td></tr>
                         </table>
                     </div>
                     <div class="seomu-card" data-seomu-card-for="seomu_enable_watermark">
@@ -433,23 +433,23 @@ function seomu_render_dashboard() {
                         <table class="form-table">
                             <tr><th>URL Logo</th><td><input type="text" name="seomu_watermark_logo_url" value="<?php echo esc_attr( get_option('seomu_watermark_logo_url') ); ?>" class="seomu-input"></td></tr>
                             <tr>
-                                <th>Posisi (5 Titik)</th>
+                                <th>Position (5 Points)</th>
                                 <td>
                                     <select name="seomu_watermark_position" class="seomu-input" style="max-width:260px;">
-                                        <option value="top_left" <?php selected( get_option('seomu_watermark_position'), 'top_left' ); ?>>↖️ Pojok Kiri Atas</option>
-                                        <option value="top_right" <?php selected( get_option('seomu_watermark_position'), 'top_right' ); ?>>↗️ Pojok Kanan Atas</option>
-                                        <option value="center" <?php selected( get_option('seomu_watermark_position'), 'center' ); ?>>⏺️ Tengah</option>
-                                        <option value="bottom_left" <?php selected( get_option('seomu_watermark_position'), 'bottom_left' ); ?>>↙️ Pojok Kiri Bawah</option>
-                                        <option value="bottom_right" <?php selected( get_option('seomu_watermark_position'), 'bottom_right' ); ?>>↘️ Pojok Kanan Bawah</option>
+                                        <option value="top_left" <?php selected( get_option('seomu_watermark_position'), 'top_left' ); ?>>↖️ Top Left</option>
+                                        <option value="top_right" <?php selected( get_option('seomu_watermark_position'), 'top_right' ); ?>>↗️ Top Right</option>
+                                        <option value="center" <?php selected( get_option('seomu_watermark_position'), 'center' ); ?>>⏺️ Center</option>
+                                        <option value="bottom_left" <?php selected( get_option('seomu_watermark_position'), 'bottom_left' ); ?>>↙️ Bottom Left</option>
+                                        <option value="bottom_right" <?php selected( get_option('seomu_watermark_position'), 'bottom_right' ); ?>>↘️ Bottom Right</option>
                                     </select>
                                 </td>
                             </tr>
                             <tr><th>Opacity (%)</th><td><input type="number" name="seomu_watermark_opacity" min="0" max="100" value="<?php echo esc_attr( get_option('seomu_watermark_opacity', 80) ); ?>" class="seomu-input" style="max-width:120px;"></td></tr>
                         </table>
                         <div style="margin-top:10px; padding-top:10px; border-top:1px solid #f0f0f1;" class="seomu-inline-row">
-                            <strong style="font-size:12.5px;">Tes Watermark:</strong>
-                            <input type="number" id="seomu_test_id" class="seomu-input" style="max-width:110px;" placeholder="ID Img">
-                            <button type="button" id="btn_test_wm" class="button button-secondary">Coba Tempel</button>
+                            <strong style="font-size:12.5px;">Test Watermark:</strong>
+                            <input type="number" id="seomu_test_id" class="seomu-input" style="max-width:110px;" placeholder="Img ID">
+                            <button type="button" id="btn_test_wm" class="button button-secondary">Apply Test</button>
                             <span id="wm_debug_log" style="font-size:12px;"></span>
                         </div>
                     </div>
@@ -471,10 +471,10 @@ function seomu_render_dashboard() {
                                 <td>
                                     <div class="seomu-inline-row">
                                         <input type="text" name="seomu_indexnow_key" value="<?php echo esc_attr( $indexnow_key ); ?>" class="seomu-input code-box" readonly>
-                                        <button type="button" id="btn-indexnow-ping" class="button button-secondary">⚡ Ping Manual</button>
+                                        <button type="button" id="btn-indexnow-ping" class="button button-secondary">⚡ Manual Ping</button>
                                     </div>
                                     <?php if ( $indexnow_key !== '' ) : $verify_url = home_url( '/' . rawurlencode( $indexnow_key ) . '.txt' ); ?>
-                                        <p class="desc-text">Verifikasi: <a href="<?php echo esc_url( $verify_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $verify_url ); ?></a></p>
+                                        <p class="desc-text">Verification: <a href="<?php echo esc_url( $verify_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $verify_url ); ?></a></p>
                                     <?php endif; ?>
                                     <span id="indexnow-res" style="display:inline-block; margin-top:4px; font-weight:bold; font-size:12px;"></span>
                                 </td>
@@ -484,14 +484,14 @@ function seomu_render_dashboard() {
                     <div class="seomu-card" data-seomu-card-for="seomu_enable_404">
                         <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f0f0f1; padding-bottom:8px; margin-bottom:10px;">
                             <h3 style="margin:0; border:none; padding:0;">🕵️ 404 Monitor</h3>
-                            <button type="button" id="btn-clear-404" class="button button-secondary button-small">🗑️ Hapus Log</button>
+                            <button type="button" id="btn-clear-404" class="button button-secondary button-small">🗑️ Clear Logs</button>
                         </div>
                         <div style="max-height:320px; overflow-y:auto; border:1px solid #e5e5e5;">
                             <table class="wp-list-table widefat fixed striped" style="border:none;">
-                                <thead><tr><th>Waktu</th><th>URL Error</th><th>Referer</th><th>IP</th></tr></thead>
+                                <thead><tr><th>Time</th><th>Error URL</th><th>Referer</th><th>IP</th></tr></thead>
                                 <tbody>
                                     <?php if ( empty( $logs_404 ) ) : ?>
-                                        <tr><td colspan="4" style="text-align:center; padding:16px; color:#646970;">Belum ada data 404.</td></tr>
+                                        <tr><td colspan="4" style="text-align:center; padding:16px; color:#646970;">No 404 errors logged yet.</td></tr>
                                     <?php else : foreach ( $logs_404 as $log ) : ?>
                                         <tr><td><?php echo esc_html( $log['time'] ); ?></td><td style="color:#d63638;"><?php echo esc_html( $log['url'] ); ?></td><td><?php echo esc_html( $log['ref'] ); ?></td><td><?php echo esc_html( $log['ip'] ); ?></td></tr>
                                     <?php endforeach; endif; ?>
@@ -510,19 +510,19 @@ function seomu_render_dashboard() {
                     <div class="seomu-card">
                         <div class="seomu-an-bar">
                             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                                <h3 style="margin:0; border:none; padding:0;">📊 Statistik Website</h3>
-                                <span id="seomu-an-source" class="seomu-an-badge">Memuat...</span>
+                                <h3 style="margin:0; border:none; padding:0;">📊 Website Statistics</h3>
+                                <span id="seomu-an-source" class="seomu-an-badge">Loading...</span>
                             </div>
                             <div class="seomu-inline-row">
                                 <select id="seomu-an-range" class="seomu-select" style="width:auto;">
-                                    <option value="7">7 Hari Terakhir</option>
-                                    <option value="30">30 Hari Terakhir</option>
-                                    <option value="90">90 Hari Terakhir</option>
-                                    <option value="all">All (Semua Waktu)</option>
+                                    <option value="7">Last 7 Days</option>
+                                    <option value="30">Last 30 Days</option>
+                                    <option value="90">Last 90 Days</option>
+                                    <option value="all">All (Semua Time)</option>
                                 </select>
                                 <button type="button" id="btn-an-refresh" class="button button-secondary">🔄 Refresh</button>
                                 <button type="button" id="btn-an-export" class="button button-secondary">⬇ Download CSV</button>
-                                <button type="button" id="btn-ga4-settings" class="button button-secondary">⚙️ Setting GA4</button>
+                                <button type="button" id="btn-ga4-settings" class="button button-secondary">⚙️ GA4 Settings</button>
                             </div>
                         </div>
                         <div id="seomu-an-notice" class="seomu-an-notice" style="display:none;"></div>
@@ -539,7 +539,7 @@ function seomu_render_dashboard() {
                         <div class="seomu-chart-toolbar">
                             <div class="seomu-chart-switch seomu-src-switch" role="group" aria-label="Sumber Data">
                                 <button type="button" data-an-src="auto" class="is-active">GA4</button>
-                                <button type="button" data-an-src="native">Lokal</button>
+                                <button type="button" data-an-src="native">Local</button>
                             </div>
                             <div class="seomu-chart-switch seomu-mode-switch" role="group" aria-label="Mode Grafik">
                                 <button type="button" data-chart-mode="bar" class="is-active">Bar</button>
@@ -549,17 +549,17 @@ function seomu_render_dashboard() {
                         <div id="seomu-an-chart" class="seomu-chart-box"><div style="text-align:center; padding-top:85px; color:#646970; font-size:12px;">Klik Refresh atau buka tab ini untuk memuat grafik...</div></div>
                         <div class="seomu-an-split">
                             <div class="seomu-card" style="margin-bottom:0;">
-                                <h3>🔥 Top Halaman</h3>
-                                <div style="max-height:260px; overflow-y:auto;"><table class="wp-list-table widefat fixed striped" style="border:none;"><thead><tr><th>Judul / Path</th><th style="width:68px;">Views</th><th style="width:64px;">Users</th></tr></thead><tbody id="seomu-an-pages"><tr><td colspan="3" style="text-align:center; color:#646970;">Belum ada data.</td></tr></tbody></table></div>
+                                <h3>🔥 Top Pages</h3>
+                                <div style="max-height:260px; overflow-y:auto;"><table class="wp-list-table widefat fixed striped" style="border:none;"><thead><tr><th>Title / Path</th><th style="width:68px;">Views</th><th style="width:64px;">Users</th></tr></thead><tbody id="seomu-an-pages"><tr><td colspan="3" style="text-align:center; color:#646970;">No data yet.</td></tr></tbody></table></div>
                             </div>
                             <div style="display:flex; flex-direction:column; gap:12px;">
                                 <div class="seomu-card" style="margin-bottom:0;">
                                     <h3>🌐 Traffic Sources (GA4)</h3>
-                                    <ul id="seomu-an-sources" class="seomu-mini-list"><li style="color:#646970;">Tersedia saat GA4 Live aktif.</li></ul>
+                                    <ul id="seomu-an-sources" class="seomu-mini-list"><li style="color:#646970;">Available when GA4 Live is active.</li></ul>
                                 </div>
                                 <div class="seomu-card" style="margin-bottom:0;">
-                                    <h3>📱 Perangkat (GA4)</h3>
-                                    <ul id="seomu-an-devices" class="seomu-mini-list"><li style="color:#646970;">Tersedia saat GA4 Live aktif.</li></ul>
+                                    <h3>📱 Devices (GA4)</h3>
+                                    <ul id="seomu-an-devices" class="seomu-mini-list"><li style="color:#646970;">Available when GA4 Live is active.</li></ul>
                                 </div>
                             </div>
                         </div>
@@ -573,7 +573,7 @@ function seomu_render_dashboard() {
                         <div class="seomu-inline-row">
                             <button type="button" id="btn-bulk-text" class="button button-primary btn-large">⚡ Auto Meta Desc</button>
                             <button type="button" id="btn-bulk-img" class="button button-primary btn-large">🖼 Auto Image Alt</button>
-                            <button type="button" id="btn-bulk-archive" class="button button-secondary btn-large">📦 Arsip DB Lama</button>
+                            <button type="button" id="btn-bulk-archive" class="button button-secondary btn-large">📦 Archive Old DB</button>
                         </div>
                         <div id="bulk-log" class="console-log">Ready...</div>
                     </div>
@@ -582,31 +582,31 @@ function seomu_render_dashboard() {
                 <!-- TAB 8: README (LISENSI, TUTORIAL & PROFIL DEV) -->
                 <div id="view-readme" class="seomu-tab-pane">
                     <div class="seomu-card">
-                        <span class="seomu-pill-tag">Tutorial Penggunaan</span>
-                        <h3>📖 Panduan Singkat SEOMu Pro</h3>
+                        <span class="seomu-pill-tag">User Guide</span>
+                        <h3>📖 SEOMu Pro Quick Guide</h3>
                         <ol class="seomu-guide-list">
-                            <li><strong>Tab Fitur (Master Switches):</strong> Aktifkan fitur yang diperlukan lalu klik <strong>Simpan Semua Perubahan</strong>. Fitur yang dimatikan (<code>OFF</code>) otomatis menyembunyikan tab &amp; card terkait tanpa menghapus pengaturan tersimpan.</li>
+                            <li><strong>Tab Features (Master Switches):</strong> Aktifkan fitur yang diperlukan lalu klik <strong>Save All Changes</strong>. Features yang dimatikan (<code>OFF</code>) otomatis menyembunyikan tab &amp; card terkait tanpa menghapus pengaturan tersimpan.</li>
                             <li><strong>AI Config:</strong> Pilih provider (<strong>Gemini</strong> dengan rotasi multi-key atau <strong>Groq</strong>). Semua API key otomatis terenkripsi <strong>AES-256-GCM</strong> dan tidak ditampilkan ulang di HTML. Kosongkan input bila tidak ingin mengganti key tersimpan.</li>
-                            <li><strong>Cloudflare:</strong> Masukkan <strong>Zone ID</strong> &amp; <strong>API Token</strong> (mendukung mode <em>Full Read</em> 200 maupun <em>Purge Only</em> 403). Klik <strong>Test Koneksi</strong> untuk memverifikasi.</li>
-                            <li><strong>Image SEO (WebP &amp; Watermark):</strong> Aktifkan <strong>Auto Convert JPG/PNG ke WebP</strong> (rekomendasi kualitas <code>75–85%</code>). Watermark diproses lebih dulu sebelum gambar dikonversi ke WebP dan file asli dihapus otomatis setelah sukses.</li>
+                            <li><strong>Cloudflare:</strong> Masukkan <strong>Zone ID</strong> &amp; <strong>API Token</strong> (mendukung mode <em>Full Read</em> 200 maupun <em>Purge Only</em> 403). Klik <strong>Test Connection</strong> untuk memverifikasi.</li>
+                            <li><strong>Image SEO (WebP &amp; Watermark):</strong> Aktifkan <strong>Auto Convert JPG/PNG to WebP</strong> (rekomendasi kualitas <code>75–85%</code>). Watermark diproses lebih dulu sebelum gambar dikonversi ke WebP dan file asli dihapus otomatis setelah sukses.</li>
                             <li><strong>Data Link:</strong> Atur GA4 ID, Looker Studio Embed, <strong>IndexNow</strong> (termasuk link file verifikasi virtual <code>/{key}.txt</code>), <strong>404 Monitor</strong>, serta aturan internal link manual (<code>keyword, https://domain.com/target/</code>).</li>
-                            <li><strong>Bulk Tools:</strong> Aktifkan switch <strong>Bulk Tools</strong> untuk memproses massal <em>Auto Meta Desc</em>, <em>Auto Image Alt</em>, dan <em>Arsip DB Lama</em> secara aman (1 item per request).</li>
+                            <li><strong>Bulk Tools:</strong> Aktifkan switch <strong>Bulk Tools</strong> untuk memproses massal <em>Auto Meta Desc</em>, <em>Auto Image Alt</em>, dan <em>Archive Old DB</em> secara aman (1 item per request).</li>
                         </ol>
                     </div>
 
                     <div class="seomu-card">
-                        <span class="seomu-pill-tag">Lisensi</span>
+                        <span class="seomu-pill-tag">License</span>
                         <h3>⚖️ GNU General Public License v2.0 (GPLv2)</h3>
-                        <p style="margin:0; font-size:13px; color:#2c3338; line-height:1.55;">SEOMu Pro dirilis di bawah lisensi <strong>GPLv2</strong>. Anda bebas menggunakan, mempelajari, memodifikasi, dan mendistribusikan ulang plugin ini sesuai ketentuan lisensi GPLv2. Plugin disediakan sebagaimana adanya (<em>as is</em>) tanpa jaminan tertentu.</p>
+                        <p style="margin:0; font-size:13px; color:#2c3338; line-height:1.55;">SEOMu Pro is released under the <strong>GPLv2</strong> license. You are free to use, study, modify, and redistribute this plugin under the terms of GPLv2. Provided <em>as is</em> without warranty.</p>
                     </div>
 
                     <div class="seomu-card">
                         <div class="seomu-dev-profile">
                             <img class="seomu-dev-avatar" src="<?php echo esc_url( ( defined('SEOMU_URL') ? SEOMU_URL : plugin_dir_url( dirname( __FILE__ ) ) ) . 'assets/dev-cakipin.webp' ); ?>" alt="Cak Ipin" width="88" height="88" loading="lazy">
                             <div class="seomu-dev-body">
-                                <span class="seomu-pill-tag">Pengembang</span>
-                                <h3 style="border:none; margin:0 0 6px; padding:0;">Dikembangkan oleh Cak Ipin</h3>
-                                <p style="margin:0; font-size:13px; color:#2c3338; line-height:1.55;"><strong>SEOMu Pro</strong> dikembangkan oleh <strong>Cak Ipin</strong>, seorang <em>vibe developer</em> yang saat ini menjadi bagian dari <strong>LabMu (Muhammadiyah Software Labs)</strong> dan <strong>MPI PP Muhammadiyah</strong>.</p>
+                                <span class="seomu-pill-tag">Developer</span>
+                                <h3 style="border:none; margin:0 0 6px; padding:0;">Developed by Cak Ipin</h3>
+                                <p style="margin:0; font-size:13px; color:#2c3338; line-height:1.55;"><strong>SEOMu Pro</strong> is developed by <strong>Cak Ipin</strong>, a <em>vibe developer</em> at <strong>LabMu (Muhammadiyah Software Labs)</strong> and <strong>MPI PP Muhammadiyah</strong>.</p>
                                 <div class="seomu-dev-badges">
                                     <span class="seomu-pill">Cak Ipin — Vibe Developer</span>
                                     <a class="seomu-pill" href="mailto:cakipin1979@gmail.com" style="text-decoration:none;">cakipin1979@gmail.com</a>
@@ -616,9 +616,9 @@ function seomu_render_dashboard() {
                     </div>
 
                     <div class="seomu-card">
-                        <span class="seomu-pill-tag">Portofolio</span>
-                        <h3>Aplikasi &amp; Karya yang Sudah Dikembangkan</h3>
-                        <p style="margin:0; font-size:12.5px; color:#646970;">Beberapa produk dan perangkat lunak yang dikembangkan oleh Cak Ipin bersama ekosistem:</p>
+                        <span class="seomu-pill-tag">Portfolio</span>
+                        <h3>Apps &amp; Projects</h3>
+                        <p style="margin:0; font-size:12.5px; color:#646970;">Selected software and products built by Cak Ipin and team:</p>
                         <div class="seomu-portfolio-grid">
                             <div class="seomu-portfolio-card"><h4>cPanelRust</h4><p>Panel kontrol server &amp; hosting modern yang ringan, cepat, dan aman berbasis Rust.</p></div>
                             <div class="seomu-portfolio-card"><h4>API KHGT</h4><p>Layanan API Kalender Hijriah Global Tunggal untuk integrasi aplikasi dan layanan umat.</p></div>
@@ -631,7 +631,7 @@ function seomu_render_dashboard() {
                 </div>
 
             </div>
-            <!-- In-System Popup Modal: Setting GA4 (tetap di dalam <form> agar tersimpan!) -->
+            <!-- In-System Popup Modal: GA4 Settings (tetap di dalam <form> agar tersimpan!) -->
             <div id="seomu-ga-modal-backdrop" class="seomu-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="seomu-ga-modal-title">
                 <div class="seomu-modal seomu-ga-modal">
                     <div class="seomu-ga-modal-head">
@@ -639,14 +639,14 @@ function seomu_render_dashboard() {
                         <button type="button" id="btn-ga-modal-close" class="button button-small">✕</button>
                     </div>
                     <table class="form-table" style="margin-top:0;">
-                        <tr><th>GA4 Measurement ID</th><td><input type="text" name="seomu_ga4_id" value="<?php echo esc_attr( get_option('seomu_ga4_id') ); ?>" class="seomu-input" placeholder="G-XXXXXXXXXX"><p class="desc-text">Untuk mengirim tracking pengunjung ke GA4.</p></td></tr>
-                        <tr><th>GA4 Property ID</th><td><input type="text" id="seomu_ga4_property_id" name="seomu_ga4_property_id" value="<?php echo esc_attr( get_option('seomu_ga4_property_id') ); ?>" class="seomu-input code-box" placeholder="Contoh: 123456789"><p class="desc-text">ID angka dari Admin GA4 → Property Settings.</p></td></tr>
-                        <tr><th>Service Account JSON</th><td><?php $sa_set = seomu_has_secret('seomu_ga4_service_account_json'); ?><textarea id="seomu_ga4_sa_json" name="seomu_ga4_service_account_json" rows="4" class="seomu-input code-box" placeholder="<?php echo $sa_set ? '•••••••• Tersimpan &amp; Terenkripsi (kosongkan jika tidak diubah)' : 'Tempel isi file JSON Service Account Google Cloud'; ?>"></textarea><div class="seomu-inline-row" style="margin-top:6px;"><button type="button" id="btn-ga4-test" class="button button-secondary">📡 Test Koneksi GA4</button><span id="ga4-test-res" style="font-size:12px; font-weight:600;"></span></div><p class="desc-text"><?php echo $sa_set ? '<strong style="color:#059669;">✓ Tersimpan &amp; Terenkripsi (AES-256-GCM).</strong> ' : ''; ?>Tambahkan email Service Account sebagai <em>Viewer</em> di properti GA4.</p></td></tr>
-                        <tr><th>Looker Embed</th><td><textarea name="seomu_looker_url" rows="2" class="seomu-input code-box" placeholder="https://lookerstudio.google.com/embed/reporting/..."><?php echo esc_textarea( get_option('seomu_looker_url') ); ?></textarea><p class="desc-text">Link embed otomatis tampil di tab Analytics.</p></td></tr>
+                        <tr><th>GA4 Measurement ID</th><td><input type="text" name="seomu_ga4_id" value="<?php echo esc_attr( get_option('seomu_ga4_id') ); ?>" class="seomu-input" placeholder="G-XXXXXXXXXX"><p class="desc-text">Used to send visitor tracking to GA4.</p></td></tr>
+                        <tr><th>GA4 Property ID</th><td><input type="text" id="seomu_ga4_property_id" name="seomu_ga4_property_id" value="<?php echo esc_attr( get_option('seomu_ga4_property_id') ); ?>" class="seomu-input code-box" placeholder="Contoh: 123456789"><p class="desc-text">Numeric ID from GA4 Admin → Property Settings.</p></td></tr>
+                        <tr><th>Service Account JSON</th><td><?php $sa_set = seomu_has_secret('seomu_ga4_service_account_json'); ?><textarea id="seomu_ga4_sa_json" name="seomu_ga4_service_account_json" rows="4" class="seomu-input code-box" placeholder="<?php echo $sa_set ? '•••••••• Saved &amp; Encrypted (leave blank to keep)' : 'Paste your Google Cloud Service Account JSON'; ?>"></textarea><div class="seomu-inline-row" style="margin-top:6px;"><button type="button" id="btn-ga4-test" class="button button-secondary">📡 Test Connection GA4</button><span id="ga4-test-res" style="font-size:12px; font-weight:600;"></span></div><p class="desc-text"><?php echo $sa_set ? '<strong style="color:#059669;">✓ Saved &amp; Encrypted (AES-256-GCM).</strong> ' : ''; ?>Add the Service Account email as a <em>Viewer</em> in your GA4 property.</p></td></tr>
+                        <tr><th>Looker Embed</th><td><textarea name="seomu_looker_url" rows="2" class="seomu-input code-box" placeholder="https://lookerstudio.google.com/embed/reporting/..."><?php echo esc_textarea( get_option('seomu_looker_url') ); ?></textarea><p class="desc-text">Embed URL will automatically appear in the Analytics tab.</p></td></tr>
                     </table>
                     <div class="seomu-modal-actions" style="margin-top:12px;">
-                        <button type="button" id="btn-ga-modal-cancel" class="button">Tutup</button>
-                        <button type="submit" name="submit" class="button button-primary">💾 Simpan Setting</button>
+                        <button type="button" id="btn-ga-modal-cancel" class="button">Close</button>
+                        <button type="submit" name="submit" class="button button-primary">💾 Save Settings</button>
                     </div>
                 </div>
             </div>
@@ -654,11 +654,11 @@ function seomu_render_dashboard() {
 
         <div id="seomu-modal-backdrop" class="seomu-modal-backdrop" role="dialog" aria-modal="true">
             <div class="seomu-modal">
-                <h4 id="seomu-modal-title">Konfirmasi</h4>
+                <h4 id="seomu-modal-title">Confirm</h4>
                 <p id="seomu-modal-message"></p>
                 <div class="seomu-modal-actions">
-                    <button type="button" id="seomu-modal-cancel" class="button">Batal</button>
-                    <button type="button" id="seomu-modal-confirm" class="button button-primary">Ya, Lanjutkan</button>
+                    <button type="button" id="seomu-modal-cancel" class="button">Cancel</button>
+                    <button type="button" id="seomu-modal-confirm" class="button button-primary">Yes, Continue</button>
                 </div>
             </div>
         </div>
@@ -733,10 +733,10 @@ function seomu_render_dashboard() {
         $('#ai_provider').change(function(){ var v=$(this).val(); if(v==='gemini'){$('#row-gemini').show();$('#row-groq').hide();}else{$('#row-gemini').hide();$('#row-groq').show();} }).trigger('change');
         $('#btn-scan').click(function(e){ e.preventDefault(); $('#scan-res').text('⏳...'); $.post(seomuAjaxUrl, {action:'seomu_test_ai_connection', nonce:seomuNonce, provider:$('#ai_provider').val(), model:$('#ai_model_input').val(), api_key:$('#ai_provider').val()=='gemini'?$('[name="seomu_gemini_api_key"]').val():$('[name="seomu_groq_api_key"]').val()}, function(r){ $('#scan-res').text((r.success?'✅ ':'❌ ')+r.data); seomuToast(r.data, r.success?'success':'error'); }); });
         $('#btn-indexnow-ping').click(function(e){ e.preventDefault(); $('#indexnow-res').text('⏳...'); $.post(seomuAjaxUrl, {action:'seomu_manual_indexnow', nonce:seomuNonce}, function(r){ $('#indexnow-res').text((r.success?'✅ ':'❌ ')+r.data); seomuToast(r.data, r.success?'success':'error'); }); });
-        $('#btn-clear-404').click(function(e){ e.preventDefault(); seomuConfirmModal('Hapus Log 404?', 'Seluruh log 404 akan dihapus.', function(){ $.post(seomuAjaxUrl, {action:'seomu_clear_404_logs', nonce:seomuNonce}, function(){ seomuToast('Log 404 bersih!', 'success'); setTimeout(function(){ location.reload(); }, 500); }); }); });
-        $('#btn-cf-test').click(function(e){ e.preventDefault(); $('#cf-msg').text('⏳...'); $.post(seomuAjaxUrl, {action:'seomu_test_cf_connection', nonce:seomuNonce, zone:$('#cf_zone').val(), token:$('#cf_token').val()}, function(r){ $('#cf-msg').html(r.data); seomuToast(r.success?'Koneksi Cloudflare OK':'Koneksi Cloudflare gagal', r.success?'success':'error'); }); });
-        $('#btn-cf-purge').click(function(e){ e.preventDefault(); seomuConfirmModal('Purge Cache Cloudflare?', 'Hapus seluruh cache edge Cloudflare?', function(){ $('#cf-msg').text('⏳...'); $.post(seomuAjaxUrl, {action:'seomu_cf_manual_purge', nonce:seomuNonce}, function(r){ $('#cf-msg').text((r.success?'✅ ':'❌ ')+r.data); seomuToast(r.data, r.success?'success':'error'); }); }); });
-        $('#btn_test_wm').click(function(e){ e.preventDefault(); var id=$('#seomu_test_id').val(); if(!id){ seomuToast('Masukkan ID gambar dulu.', 'warning'); return; } $('#wm_debug_log').text('⏳...'); $.post(seomuAjaxUrl, {action:'seomu_debug_watermark', nonce:seomuNonce, post_id:id}, function(r){ $('#wm_debug_log').text(r.success?'✅ OK':'❌ Err'); seomuToast(r.success?'Watermark OK':'Gagal watermark', r.success?'success':'error'); }); });
+        $('#btn-clear-404').click(function(e){ e.preventDefault(); seomuConfirmModal('Clear Logs 404?', 'All recorded 404 logs will be deleted.', function(){ $.post(seomuAjaxUrl, {action:'seomu_clear_404_logs', nonce:seomuNonce}, function(){ seomuToast('404 logs cleared!', 'success'); setTimeout(function(){ location.reload(); }, 500); }); }); });
+        $('#btn-cf-test').click(function(e){ e.preventDefault(); $('#cf-msg').text('⏳...'); $.post(seomuAjaxUrl, {action:'seomu_test_cf_connection', nonce:seomuNonce, zone:$('#cf_zone').val(), token:$('#cf_token').val()}, function(r){ $('#cf-msg').html(r.data); seomuToast(r.success?'Cloudflare connection OK':'Cloudflare connection failed', r.success?'success':'error'); }); });
+        $('#btn-cf-purge').click(function(e){ e.preventDefault(); seomuConfirmModal('Purge Cloudflare Cache?', 'Clear the entire Cloudflare edge cache?', function(){ $('#cf-msg').text('⏳...'); $.post(seomuAjaxUrl, {action:'seomu_cf_manual_purge', nonce:seomuNonce}, function(r){ $('#cf-msg').text((r.success?'✅ ':'❌ ')+r.data); seomuToast(r.data, r.success?'success':'error'); }); }); });
+        $('#btn_test_wm').click(function(e){ e.preventDefault(); var id=$('#seomu_test_id').val(); if(!id){ seomuToast('Please enter an image attachment ID first.', 'warning'); return; } $('#wm_debug_log').text('⏳...'); $.post(seomuAjaxUrl, {action:'seomu_debug_watermark', nonce:seomuNonce, post_id:id}, function(r){ $('#wm_debug_log').text(r.success?'✅ OK':'❌ Err'); seomuToast(r.success?'Watermark OK':'Watermark failed', r.success?'success':'error'); }); });
         $('#btn-ga4-test').click(function(e){ e.preventDefault(); $('#ga4-test-res').text('⏳ Menguji GA4...'); $.post(seomuAjaxUrl, {action:'seomu_ga4_test_connection', nonce:seomuNonce, property_id:$('#seomu_ga4_property_id').val(), sa_json:$('#seomu_ga4_sa_json').val()}, function(r){ $('#ga4-test-res').text((r.success?'✅ ':'❌ ')+r.data); seomuToast(r.data, r.success?'success':'error'); }); });
         function seomuFmtNum(v){ return (v===null||typeof v==='undefined') ? '—' : Number(v).toLocaleString('id-ID'); }
         function seomuFmtDur(s){ if(s===null||typeof s==='undefined') return '—'; s=Math.round(Number(s)); var m=Math.floor(s/60); var r=s%60; return m+'m '+r+'s'; }
@@ -744,7 +744,7 @@ function seomu_render_dashboard() {
         function seomuRenderSvgChart(labels, views, users, mode) {
             mode = mode || window.seomuChartMode || 'bar';
             var box = document.getElementById('seomu-an-chart'); if (!box) return;
-            if (!labels || !labels.length) { box.innerHTML = '<div style="text-align:center;padding-top:85px;color:#646970;font-size:12px;">Belum ada data grafik.</div>'; return; }
+            if (!labels || !labels.length) { box.innerHTML = '<div style="text-align:center;padding-top:85px;color:#646970;font-size:12px;">No chart data yet.</div>'; return; }
             var w = Math.max(420, box.clientWidth - 20), h = 195, padL = 38, padR = 14, padT = 20, padB = 28;
             var plotW = w - padL - padR, plotH = h - padT - padB;
             var maxV = Math.max(1, Math.max.apply(null, views.concat(users)));
@@ -818,9 +818,9 @@ function seomu_render_dashboard() {
         $('#btn-an-export').click(function(e){
             e.preventDefault();
             var d = window.seomuLastAnalytics;
-            if (!d) { seomuToast('Data statistik belum dimuat.', 'warning'); return; }
+            if (!d) { seomuToast('Statistics have not loaded yet.', 'warning'); return; }
             var rows = [];
-            rows.push(['SEOMu Pro Analytics Export', d.source === 'ga4' ? 'GA4 Live' : 'Native Lokal', 'Range: ' + d.range]);
+            rows.push(['SEOMu Pro Analytics Export', d.source === 'ga4' ? 'GA4 Live' : 'Native Local', 'Range: ' + d.range]);
             rows.push([]);
             rows.push(['Metric', 'Value']);
             rows.push(['Pageviews', d.kpis.pageviews]);
@@ -832,7 +832,7 @@ function seomu_render_dashboard() {
             rows.push(['Tanggal', 'Pageviews', 'Users/Visitors']);
             (d.chart.labels || []).forEach(function(lb, i){ rows.push([lb, d.chart.views[i] || 0, d.chart.users[i] || 0]); });
             rows.push([]);
-            rows.push(['Top Halaman', 'Path', 'Views', 'Users']);
+            rows.push(['Top Pages', 'Path', 'Views', 'Users']);
             (d.top_pages || []).forEach(function(pg){ rows.push([pg.title, pg.path, pg.views, pg.users]); });
             if (d.sources && d.sources.length) { rows.push([]); rows.push(['Traffic Source', 'Sessions']); d.sources.forEach(function(s){ rows.push([s.label, s.value]); }); }
             if (d.devices && d.devices.length) { rows.push([]); rows.push(['Device', 'Sessions']); d.devices.forEach(function(dv){ rows.push([dv.label, dv.value]); }); }
@@ -841,16 +841,16 @@ function seomu_render_dashboard() {
             var url = URL.createObjectURL(blob);
             var a = document.createElement('a'); a.href = url; a.download = 'seomu-analytics-' + d.range + '.csv';
             document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
-            seomuToast('Statistik berhasil diunduh (CSV).', 'success');
+            seomuToast('Statistics exported to CSV.', 'success');
         });
         window.seomuAnSource = 'auto';
         window.seomuLoadAnalytics = function(force) {
-            $('#seomu-an-source').text('Memuat...').removeClass('is-ga4');
+            $('#seomu-an-source').text('Loading...').removeClass('is-ga4');
             $.post(seomuAjaxUrl, {action:'seomu_get_hybrid_analytics', nonce:seomuNonce, range:$('#seomu-an-range').val(), source:window.seomuAnSource, refresh:force?1:0}, function(r){
-                if (!r.success || !r.data) { seomuToast('Gagal memuat statistik.', 'error'); return; }
+                if (!r.success || !r.data) { seomuToast('Failed to load statistics.', 'error'); return; }
                 var d = r.data;
                 window.seomuLastAnalytics = d;
-                $('#seomu-an-source').text(d.source==='ga4' ? 'GA4 Live' : 'Native Lokal').toggleClass('is-ga4', d.source==='ga4');
+                $('#seomu-an-source').text(d.source==='ga4' ? 'GA4 Live' : 'Native Local').toggleClass('is-ga4', d.source==='ga4');
                 if (d.notice) { $('#seomu-an-notice').text(d.notice).show(); } else { $('#seomu-an-notice').hide(); }
                 $('#kpi-pv').text(seomuFmtNum(d.kpis.pageviews));
                 $('#kpi-uv').text(seomuFmtNum(d.kpis.users));
@@ -859,10 +859,10 @@ function seomu_render_dashboard() {
                 $('#kpi-bounce').text(d.kpis.bounce===null ? '—' : d.kpis.bounce + '%');
                 seomuRenderSvgChart(d.chart.labels, d.chart.views, d.chart.users);
                 var $tb = $('#seomu-an-pages').empty();
-                if (!d.top_pages || !d.top_pages.length) { $tb.append($('<tr>').append($('<td colspan="3">').css({'text-align':'center','color':'#646970'}).text('Belum ada data.'))); }
+                if (!d.top_pages || !d.top_pages.length) { $tb.append($('<tr>').append($('<td colspan="3">').css({'text-align':'center','color':'#646970'}).text('No data yet.'))); }
                 else { d.top_pages.forEach(function(pg){ $tb.append($('<tr>').append($('<td>').append($('<div>').css('font-weight','600').text(pg.title)).append($('<div style="font-size:11px;color:#646970;">').text(pg.path))).append($('<td>').text(seomuFmtNum(pg.views))).append($('<td>').text(seomuFmtNum(pg.users)))); }); }
-                seomuFillList('seomu-an-sources', d.sources, d.source==='ga4' ? 'Belum ada data.' : 'Tersedia saat GA4 Live aktif.');
-                seomuFillList('seomu-an-devices', d.devices, d.source==='ga4' ? 'Belum ada data.' : 'Tersedia saat GA4 Live aktif.');
+                seomuFillList('seomu-an-sources', d.sources, d.source==='ga4' ? 'No data yet.' : 'Available when GA4 Live is active.');
+                seomuFillList('seomu-an-devices', d.devices, d.source==='ga4' ? 'No data yet.' : 'Available when GA4 Live is active.');
             });
         };
         $('#seomu-an-range').change(function(){ window.seomuLoadAnalytics(false); });
@@ -886,11 +886,11 @@ function seomu_render_dashboard() {
         seomuOpenTab(null, 'view-analytics');
         if (typeof window.seomuLoadAnalytics === 'function') window.seomuLoadAnalytics(false);
         <?php endif; ?>
-        $('#btn-reset-links').click(function(e){ e.preventDefault(); $('#reset-link-msg').text('⏳...'); $.post(seomuAjaxUrl, {action:'seomu_reset_link_cache', nonce:seomuNonce}, function(r){ $('#reset-link-msg').text(r.success?'✅ '+r.data:'❌ Error'); seomuToast(r.success?r.data:'Gagal reset', r.success?'success':'error'); }); });
+        $('#btn-reset-links').click(function(e){ e.preventDefault(); $('#reset-link-msg').text('⏳...'); $.post(seomuAjaxUrl, {action:'seomu_reset_link_cache', nonce:seomuNonce}, function(r){ $('#reset-link-msg').text(r.success?'✅ '+r.data:'❌ Error'); seomuToast(r.success?r.data:'Reset failed', r.success?'success':'error'); }); });
         var isRun=false; function runBulk(a,b){ $.post(seomuAjaxUrl,{action:a, nonce:seomuNonce},function(r){ if(r.success&&r.data.status!=='done'){ $('#bulk-log').prepend($('<div>').text(r.data.title)); runBulk(a,b); } else { $('#bulk-log').prepend($('<div style="color:#0f0">').text('Done.')); $(b).prop('disabled',false).text('Start Again'); isRun=false; } }); }
         $('#btn-bulk-text').click(function(){ if(!isRun){ isRun=true; $(this).prop('disabled',true).text('Running...'); runBulk('seomu_ajax_bulk_meta',this); } });
         $('#btn-bulk-img').click(function(){ if(!isRun){ isRun=true; $(this).prop('disabled',true).text('Running...'); runBulk('seomu_ajax_bulk_image',this); } });
-        $('#btn-bulk-archive').click(function(e){ e.preventDefault(); var $btn=$(this); seomuConfirmModal('Arsipkan DB Lama?', 'Data tahun lalu akan dipindahkan ke tabel arsip.', function(){ $btn.prop('disabled',true).text('Mengarsip...'); $('#bulk-log').prepend($('<div style="color:#ff0;">').text('⏳ Mengarsipkan DB lama...')); $.post(seomuAjaxUrl, {action:'seomu_archive_old_db', nonce:seomuNonce}, function(r){ var msg=(r.data&&r.data.title)?r.data.title:(r.data||(r.success?'Arsip selesai.':'Gagal.')); $('#bulk-log').prepend($('<div>').css('color',r.success?'#0f0':'#f55').text((r.success?'✅ ':'❌ ')+msg)); seomuToast(msg, r.success?'success':'error'); $btn.prop('disabled',false).text('📦 Arsip DB Lama'); }); }); });
+        $('#btn-bulk-archive').click(function(e){ e.preventDefault(); var $btn=$(this); seomuConfirmModal('Archive Old DB?', 'Previous year stats will be moved to an archive table.', function(){ $btn.prop('disabled',true).text('Archiving...'); $('#bulk-log').prepend($('<div style="color:#ff0;">').text('⏳ Archiving old DB...')); $.post(seomuAjaxUrl, {action:'seomu_archive_old_db', nonce:seomuNonce}, function(r){ var msg=(r.data&&r.data.title)?r.data.title:(r.data||(r.success?'Archive complete.':'Failed.')); $('#bulk-log').prepend($('<div>').css('color',r.success?'#0f0':'#f55').text((r.success?'✅ ':'❌ ')+msg)); seomuToast(msg, r.success?'success':'error'); $btn.prop('disabled',false).text('📦 Archive Old DB'); }); }); });
     });
     </script>
     <?php

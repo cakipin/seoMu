@@ -143,7 +143,7 @@ add_action( 'manage_post_posts_custom_column', function( $col, $post_id ) {
     $noindex = get_post_meta( $post_id, '_seomu_noindex', true ) === '1';
 
     $dot_color = $desc !== '' ? '#059669' : '#94a3b8';
-    $dot_label = $desc !== '' ? 'Meta OK' : 'Meta Kosong';
+    $dot_label = $desc !== '' ? 'Meta OK' : 'No Meta';
     echo '<div style="font-size:11.5px; line-height:1.45;">';
     echo '<div><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' . $dot_color . ';margin-right:4px;"></span><strong>' . esc_html( $dot_label ) . '</strong></div>';
     if ( $kw !== '' ) {
@@ -164,20 +164,20 @@ if ( ! function_exists( 'seomu_render_gnews_card' ) ) {
         $gnews_on   = (bool) get_option( 'seomu_enable_news_sitemap' );
         ?>
         <div class="seomu-card">
-            <h3>🔍 Verifikasi Webmaster (Google &amp; Bing)</h3>
+            <h3>🔍 Webmaster Verification (Google &amp; Bing)</h3>
             <table class="form-table">
                 <tr>
                     <th>Google Search Console</th>
                     <td>
-                        <input type="text" name="seomu_gsc_verify" value="<?php echo esc_attr( get_option( 'seomu_gsc_verify' ) ); ?>" class="seomu-input code-box" placeholder="Tempel kode atau tag &lt;meta name=&quot;google-site-verification&quot; ...&gt;">
-                        <p class="desc-text">Cukup tempel kode verifikasi (tag meta penuh otomatis diekstrak). <a href="https://search.google.com/search-console" target="_blank" rel="noopener noreferrer">Buka Search Console ↗</a></p>
+                        <input type="text" name="seomu_gsc_verify" value="<?php echo esc_attr( get_option( 'seomu_gsc_verify' ) ); ?>" class="seomu-input code-box" placeholder="Paste verification code or full &lt;meta name=&quot;google-site-verification&quot; ...&gt; tag">
+                        <p class="desc-text">Paste the code (full meta tags are extracted automatically). <a href="https://search.google.com/search-console" target="_blank" rel="noopener noreferrer">Open Search Console ↗</a></p>
                     </td>
                 </tr>
                 <tr>
                     <th>Bing Webmaster</th>
                     <td>
-                        <input type="text" name="seomu_bing_verify" value="<?php echo esc_attr( get_option( 'seomu_bing_verify' ) ); ?>" class="seomu-input code-box" placeholder="Tempel kode atau tag &lt;meta name=&quot;msvalidate.01&quot; ...&gt;">
-                        <p class="desc-text"><a href="https://www.bing.com/webmasters" target="_blank" rel="noopener noreferrer">Buka Bing Webmaster ↗</a></p>
+                        <input type="text" name="seomu_bing_verify" value="<?php echo esc_attr( get_option( 'seomu_bing_verify' ) ); ?>" class="seomu-input code-box" placeholder="Paste verification code or full &lt;meta name=&quot;msvalidate.01&quot; ...&gt; tag">
+                        <p class="desc-text"><a href="https://www.bing.com/webmasters" target="_blank" rel="noopener noreferrer">Open Bing Webmaster ↗</a></p>
                     </td>
                 </tr>
             </table>
@@ -187,28 +187,28 @@ if ( ! function_exists( 'seomu_render_gnews_card' ) ) {
             <h3>📰 Google News &amp; Publisher Center</h3>
             <table class="form-table">
                 <tr>
-                    <th>Nama Publikasi</th>
+                    <th>Publication Name</th>
                     <td><input type="text" name="seomu_gnews_name" value="<?php echo esc_attr( get_option( 'seomu_gnews_name', get_bloginfo( 'name' ) ) ); ?>" class="seomu-input" style="max-width:320px;" placeholder="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"></td>
                 </tr>
                 <tr>
-                    <th>Bahasa (ISO 639-1)</th>
+                    <th>Language (ISO 639-1)</th>
                     <td><input type="text" name="seomu_gnews_lang" value="<?php echo esc_attr( get_option( 'seomu_gnews_lang', 'id' ) ); ?>" class="seomu-input code-box" style="max-width:100px;" placeholder="id"></td>
                 </tr>
                 <tr>
                     <th>Publisher Logo URL</th>
                     <td>
                         <input type="url" name="seomu_publisher_logo" value="<?php echo esc_attr( get_option( 'seomu_publisher_logo' ) ); ?>" class="seomu-input" placeholder="https://domainanda.com/logo-news.png">
-                        <p class="desc-text">Digunakan pada schema <code>NewsArticle.publisher.logo</code> (disarankan PNG/JPG).</p>
+                        <p class="desc-text">Used for <code>NewsArticle.publisher.logo</code> schema (PNG/JPG recommended).</p>
                     </td>
                 </tr>
                 <tr>
-                    <th>Tautan Pendaftaran</th>
+                    <th>Submission URLs</th>
                     <td>
                         <div style="font-size:12px; line-height:1.75; color:#2c3338;">
-                            <div><strong>News Sitemap (48 jam):</strong> <a href="<?php echo esc_url( $news_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $news_url ); ?></a> <?php echo $gnews_on ? '<span style="color:#059669;font-weight:700;">● Aktif</span>' : '<span style="color:#64748b;">(Aktifkan switch di tab Fitur)</span>'; ?></div>
-                            <div><strong>Core XML Sitemap:</strong> <a href="<?php echo esc_url( $wp_sitemap ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $wp_sitemap ); ?></a> <?php echo get_option( 'seomu_enable_core_sitemap' ) ? '<span style="color:#059669;font-weight:700;">● Aktif</span>' : '<span style="color:#64748b;">(Nonaktif — pakai plugin lain)</span>'; ?></div>
+                            <div><strong>News Sitemap (48h):</strong> <a href="<?php echo esc_url( $news_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $news_url ); ?></a> <?php echo $gnews_on ? '<span style="color:#059669;font-weight:700;">● Active</span>' : '<span style="color:#64748b;">(Enable toggle in Features tab)</span>'; ?></div>
+                            <div><strong>Core XML Sitemap:</strong> <a href="<?php echo esc_url( $wp_sitemap ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $wp_sitemap ); ?></a> <?php echo get_option( 'seomu_enable_core_sitemap' ) ? '<span style="color:#059669;font-weight:700;">● Active</span>' : '<span style="color:#64748b;">(Disabled — using another plugin)</span>'; ?></div>
                             <div><strong>RSS Feed:</strong> <a href="<?php echo esc_url( $rss_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $rss_url ); ?></a></div>
-                            <div style="margin-top:6px;"><a class="button button-secondary button-small" href="https://publishercenter.google.com/" target="_blank" rel="noopener noreferrer">Daftar di Google Publisher Center ↗</a></div>
+                            <div style="margin-top:6px;"><a class="button button-secondary button-small" href="https://publishercenter.google.com/" target="_blank" rel="noopener noreferrer">Submit to Google Publisher Center ↗</a></div>
                         </div>
                     </td>
                 </tr>

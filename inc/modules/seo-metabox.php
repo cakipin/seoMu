@@ -93,27 +93,27 @@ function seomu_render_metabox( $post ) {
             <!-- Live Google SERP Preview -->
             <div class="seomu-serp">
                 <div id="seomu-serp-url" class="seomu-serp-url"><?php echo esc_html( $site_url . '/' . ( $slug_val !== '' ? $slug_val . '/' : '' ) ); ?></div>
-                <div id="seomu-serp-title" class="seomu-serp-title"><?php echo esc_html( $seo_title !== '' ? $seo_title : ( $post->post_title ?: 'Judul Artikel Anda' ) ); ?></div>
-                <div id="seomu-serp-desc" class="seomu-serp-desc"><?php echo esc_html( $desc !== '' ? $desc : 'Ringkasan meta description akan tampil di hasil pencarian Google...' ); ?></div>
+                <div id="seomu-serp-title" class="seomu-serp-title"><?php echo esc_html( $seo_title !== '' ? $seo_title : ( $post->post_title ?: 'Your Post Title' ) ); ?></div>
+                <div id="seomu-serp-desc" class="seomu-serp-desc"><?php echo esc_html( $desc !== '' ? $desc : 'Your meta description preview will appear in Google search results...' ); ?></div>
             </div>
 
             <div class="seomu-mb-grid">
                 <div>
                     <div class="seomu-mb-head"><label for="seomu_focus_kw">Focus Keyword</label></div>
-                    <input type="text" id="seomu_focus_kw" name="seomu_focus_kw" class="seomu-mb-input" value="<?php echo esc_attr( $focus_kw ); ?>" placeholder="Contoh: panduan seo wordpress">
+                    <input type="text" id="seomu_focus_kw" name="seomu_focus_kw" class="seomu-mb-input" value="<?php echo esc_attr( $focus_kw ); ?>" placeholder="e.g. wordpress seo guide">
                 </div>
                 <div>
                     <div class="seomu-mb-head"><label for="seomu_custom_slug">URL Slug</label></div>
-                    <input type="text" id="seomu_custom_slug" name="seomu_custom_slug" class="seomu-mb-input" value="<?php echo esc_attr( $slug_val ); ?>" placeholder="otomatis-dari-judul-artikel">
+                    <input type="text" id="seomu_custom_slug" name="seomu_custom_slug" class="seomu-mb-input" value="<?php echo esc_attr( $slug_val ); ?>" placeholder="auto-generated-from-title">
                 </div>
             </div>
 
             <div class="seomu-mb-field">
                 <div class="seomu-mb-head">
                     <label for="seomu_seo_title">SEO Title</label>
-                    <span id="seomu-title-counter" class="seomu-mb-counter">0 / 60 karakter</span>
+                    <span id="seomu-title-counter" class="seomu-mb-counter">0 / 60 chars</span>
                 </div>
-                <input type="text" id="seomu_seo_title" name="seomu_seo_title" class="seomu-mb-input" value="<?php echo esc_attr( $seo_title ); ?>" placeholder="Target 50–60 karakter | Nama Situs">
+                <input type="text" id="seomu_seo_title" name="seomu_seo_title" class="seomu-mb-input" value="<?php echo esc_attr( $seo_title ); ?>" placeholder="Target 50–60 chars | Nama Situs">
             </div>
         <?php endif; ?>
 
@@ -121,16 +121,16 @@ function seomu_render_metabox( $post ) {
             <div class="seomu-mb-field">
                 <div class="seomu-mb-head">
                     <label for="seomu_manual_desc">Meta Description</label>
-                    <span id="seomu-desc-counter" class="seomu-mb-counter">0 / 160 karakter</span>
+                    <span id="seomu-desc-counter" class="seomu-mb-counter">0 / 160 chars</span>
                 </div>
-                <textarea id="seomu_manual_desc" name="seomu_manual_desc" class="seomu-mb-input" placeholder="Tulis ringkasan artikel (target 140–160 karakter) atau klik Generate SEO..."><?php echo esc_textarea( $desc ); ?></textarea>
+                <textarea id="seomu_manual_desc" name="seomu_manual_desc" class="seomu-mb-input" placeholder="Tulis ringkasan artikel (target 140–160 chars) atau klik Generate SEO..."><?php echo esc_textarea( $desc ); ?></textarea>
             </div>
         <?php endif; ?>
 
         <?php if ( $flags['show_og'] ) : ?>
             <div class="seomu-mb-field">
-                <div class="seomu-mb-head"><label for="seomu_og_image">Custom OG Image (Thumbnail Share Medsos — opsional)</label></div>
-                <input type="url" id="seomu_og_image" name="seomu_og_image" class="seomu-mb-input" value="<?php echo esc_attr( $og_image ); ?>" placeholder="Kosong = otomatis pakai Featured Image (disarankan JPG/PNG 1200×630 untuk WhatsApp)">
+                <div class="seomu-mb-head"><label for="seomu_og_image">Custom OG Image (Social Share Thumbnail — optional)</label></div>
+                <input type="url" id="seomu_og_image" name="seomu_og_image" class="seomu-mb-input" value="<?php echo esc_attr( $og_image ); ?>" placeholder="Blank = uses Featured Image (JPG/PNG 1200×630 recommended for WhatsApp)">
             </div>
         <?php endif; ?>
 
@@ -180,8 +180,8 @@ function seomu_render_metabox( $post ) {
 
         function seomuUpdateSerp() {
             if ($('#seomu-serp-title').length) {
-                var t = $('#seomu_seo_title').val() || $('#title').val() || 'Judul Artikel Anda';
-                var d = $('#seomu_manual_desc').val() || 'Ringkasan meta description akan tampil di hasil pencarian Google...';
+                var t = $('#seomu_seo_title').val() || $('#title').val() || 'Your Post Title';
+                var d = $('#seomu_manual_desc').val() || 'Your meta description preview will appear in Google search results...';
                 var s = ($('#seomu_custom_slug').val() || '').trim();
                 $('#seomu-serp-title').text(t);
                 $('#seomu-serp-desc').text(d);
@@ -189,12 +189,12 @@ function seomu_render_metabox( $post ) {
             }
             if ($('#seomu-title-counter').length) {
                 var tl = ($('#seomu_seo_title').val() || '').length;
-                var $tc = $('#seomu-title-counter').text(tl + ' / 60 karakter').removeClass('is-ok is-warn');
+                var $tc = $('#seomu-title-counter').text(tl + ' / 60 chars').removeClass('is-ok is-warn');
                 if (tl >= 50 && tl <= 60) $tc.addClass('is-ok'); else if (tl > 60) $tc.addClass('is-warn');
             }
             if ($('#seomu-desc-counter').length) {
                 var dl = ($('#seomu_manual_desc').val() || '').length;
-                var $dc = $('#seomu-desc-counter').text(dl + ' / 160 karakter').removeClass('is-ok is-warn');
+                var $dc = $('#seomu-desc-counter').text(dl + ' / 160 chars').removeClass('is-ok is-warn');
                 if (dl >= 140 && dl <= 160) $dc.addClass('is-ok'); else if (dl > 160) $dc.addClass('is-warn');
             }
         }
@@ -209,12 +209,12 @@ function seomu_render_metabox( $post ) {
             var items = [
                 { label: 'Title 50-60', state: (t.length>=50 && t.length<=60) ? 'is-ok' : (t.length>0 ? 'is-warn' : '') },
                 { label: 'Meta 140-160', state: (d.length>=140 && d.length<=160) ? 'is-ok' : (d.length>0 ? 'is-warn' : '') },
-                { label: '≥300 kata ('+words+')', state: words>=300 ? 'is-ok' : (words>=100 ? 'is-warn' : '') }
+                { label: '≥300 words ('+words+')', state: words>=300 ? 'is-ok' : (words>=100 ? 'is-warn' : '') }
             ];
             if (kw) {
-                items.push({ label: 'KW di Title', state: t.indexOf(kw)!==-1 ? 'is-ok' : 'is-warn' });
-                items.push({ label: 'KW di Slug', state: s.indexOf(kw.replace(/\s+/g,'-'))!==-1 ? 'is-ok' : 'is-warn' });
-                items.push({ label: 'KW di Meta', state: d.indexOf(kw)!==-1 ? 'is-ok' : 'is-warn' });
+                items.push({ label: 'KW in Title', state: t.indexOf(kw)!==-1 ? 'is-ok' : 'is-warn' });
+                items.push({ label: 'KW in Slug', state: s.indexOf(kw.replace(/\s+/g,'-'))!==-1 ? 'is-ok' : 'is-warn' });
+                items.push({ label: 'KW in Meta', state: d.indexOf(kw)!==-1 ? 'is-ok' : 'is-warn' });
             }
             $box.empty();
             items.forEach(function(it){ $box.append($('<span>').addClass('seomu-chk ' + it.state).text((it.state==='is-ok'?'✓ ':'• ') + it.label)); });
@@ -230,11 +230,11 @@ function seomu_render_metabox( $post ) {
             var manualKw = $('#seomu_focus_kw').val() || $('#yoast_wpseo_focuskw').val() || '';
 
             if (!content || content.length < 50) {
-                resBox.show().html('<span style="color:#b45309; font-weight:600;">⚠️ Tulisan masih kosong/pendek (minimal 50 karakter).</span>');
+                resBox.show().html('<span style="color:#b45309; font-weight:600;">⚠️ Tulisan masih kosong/pendek (minimal 50 chars).</span>');
                 return;
             }
-            btn.prop('disabled', true).text('⏳ Meracik...');
-            resBox.show().text(manualKw ? 'Menggunakan Keyword: "' + manualKw + '"' : 'Mencari Keyword Otomatis...');
+            btn.prop('disabled', true).text('⏳ Generating...');
+            resBox.show().text(manualKw ? 'Using Keyword: "' + manualKw + '"' : 'Finding Best Keyword...');
 
             $.post(ajaxurl, {
                 action: 'seomu_gen_complete_seo',
@@ -248,9 +248,9 @@ function seomu_render_metabox( $post ) {
                     $('#seomu_manual_desc').val(d.meta_desc);
                     seomuUpdateSerp();
                     resBox.empty()
-                        .append($('<div style="color:#059669;font-weight:700;margin-bottom:4px;">').text('✅ SEO Berhasil Dibuat!'))
+                        .append($('<div style="color:#059669;font-weight:700;margin-bottom:4px;">').text('✅ SEO Data Generated!'))
                         .append($('<div>').text('KW: ' + d.keyword + ' | Tags: ' + (d.tags || '-')))
-                        .append($('<div class="seomu-notice">').text('Data otomatis tersimpan ke SEOMu Pro (dan sinkron ke Yoast jika aktif).'));
+                        .append($('<div class="seomu-notice">').text('Saved automatically to SEOMu Pro (and synced to Yoast if active).'));
                     $('input[name="yoast_wpseo_focuskw"], #yoast_wpseo_focuskw').val(d.keyword);
                     $('input[name="yoast_wpseo_title"], #yoast_wpseo_title').val(d.seo_title);
                     $('textarea[name="yoast_wpseo_metadesc"], #yoast_wpseo_metadesc').val(d.meta_desc);

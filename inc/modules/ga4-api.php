@@ -21,11 +21,11 @@ if ( ! function_exists( 'seomu_b64url' ) ) {
 if ( ! function_exists( 'seomu_parse_ga4_sa' ) ) {
     function seomu_parse_ga4_sa( $raw_json ) {
         $raw_json = trim( (string) $raw_json );
-        if ( $raw_json === '' ) return new WP_Error( 'sa_empty', 'Service Account JSON kosong.' );
+        if ( $raw_json === '' ) return new WP_Error( 'sa_empty', 'Service Account JSON is empty.' );
 
         $data = json_decode( $raw_json, true );
         if ( ! is_array( $data ) || empty( $data['client_email'] ) || empty( $data['private_key'] ) ) {
-            return new WP_Error( 'sa_invalid', 'Format JSON tidak valid (wajib memiliki client_email & private_key).' );
+            return new WP_Error( 'sa_invalid', 'Invalid JSON format (must contain client_email & private_key).' );
         }
         return [
             'client_email' => (string) $data['client_email'],
@@ -38,7 +38,7 @@ if ( ! function_exists( 'seomu_parse_ga4_sa' ) ) {
 if ( ! function_exists( 'seomu_ga4_build_jwt' ) ) {
     function seomu_ga4_build_jwt( $sa ) {
         if ( ! function_exists( 'openssl_sign' ) ) {
-            return new WP_Error( 'no_openssl', 'Ekstensi PHP OpenSSL tidak aktif.' );
+            return new WP_Error( 'no_openssl', 'PHP OpenSSL extension is not enabled.' );
         }
         $now     = time();
         $header  = seomu_b64url( json_encode( [ 'alg' => 'RS256', 'typ' => 'JWT' ] ) );
@@ -53,7 +53,7 @@ if ( ! function_exists( 'seomu_ga4_build_jwt' ) ) {
         $sig      = '';
         $ok       = @openssl_sign( $unsigned, $sig, $sa['private_key'], OPENSSL_ALGO_SHA256 );
         if ( ! $ok ) {
-            return new WP_Error( 'jwt_sign_fail', 'Gagal menandatangani JWT (cek private_key Service Account).' );
+            return new WP_Error( 'jwt_sign_fail', 'Failed to sign JWT (check Service Account private_key).' );
         }
         return $unsigned . '.' . seomu_b64url( $sig );
     }
@@ -176,7 +176,7 @@ if ( ! function_exists( 'seomu_ga4_fetch_dashboard_data' ) ) {
         if ( ! is_wp_error( $pages_res ) ) {
             foreach ( ( $pages_res['rows'] ?? [] ) as $row ) {
                 $top_pages[] = [
-                    'title' => (string) ( $row['dimensionValues'][0]['value'] ?? '(Tanpa Judul)' ),
+                    'title' => (string) ( $row['dimensionValues'][0]['value'] ?? '(Untitled)' ),
                     'path'  => (string) ( $row['dimensionValues'][1]['value'] ?? '/' ),
                     'views' => intval( $row['metricValues'][0]['value'] ?? 0 ),
                     'users' => intval( $row['metricValues'][1]['value'] ?? 0 ),
@@ -338,23 +338,23 @@ add_action( 'wp_ajax_seomu_ga4_test_connection', function() {
     $sa_json = isset( $_POST['sa_json'] ) ? trim( wp_unslash( (string) $_POST['sa_json'] ) ) : '';
     if ( $sa_json === '' ) $sa_json = seomu_get_secret( 'seomu_ga4_service_account_json' );
 
-    if ( $prop_id === '' ) wp_send_json_error( 'GA4 Property ID (angka) masih kosong.' );
-    if ( $sa_json === '' ) wp_send_json_error( 'Service Account JSON masih kosong.' );
+    if ( $prop_id === '' ) wp_send_json_error( 'GA4 Property ID (numeric) is empty.' );
+    if ( $sa_json === '' ) wp_send_json_error( 'Service Account JSON is empty.' );
 
     $sa = seomu_parse_ga4_sa( $sa_json );
     if ( is_wp_error( $sa ) ) wp_send_json_error( $sa->get_error_message() );
 
     $token = seomu_ga4_get_access_token( $sa, true );
-    if ( is_wp_error( $token ) ) wp_send_json_error( 'Gagal OAuth: ' . $token->get_error_message() );
+    if ( is_wp_error( $token ) ) wp_send_json_error( 'OAuth error: ' . $token->get_error_message() );
 
     $probe = seomu_ga4_run_report( $prop_id, $token, [
         'dateRanges' => [ [ 'startDate' => '7daysAgo', 'endDate' => 'today' ] ],
         'metrics'    => [ [ 'name' => 'activeUsers' ] ],
     ] );
-    if ( is_wp_error( $probe ) ) wp_send_json_error( 'Gagal GA4 API: ' . $probe->get_error_message() );
+    if ( is_wp_error( $probe ) ) wp_send_json_error( 'GA4 API error: ' . $probe->get_error_message() );
 
     $users = intval( $probe['rows'][0]['metricValues'][0]['value'] ?? 0 );
-    wp_send_json_success( 'Terhubung ke GA4 Property ' . $prop_id . ' (Active Users 7h: ' . $users . ')' );
+    wp_send_json_success( 'Connected to GA4 Property ' . $prop_id . ' (Active Users 7d: ' . $users . ')' );
 } );
 
 // AJAX 2: Get Hybrid Analytics Data (GA4 -> fallback Native)
@@ -387,13 +387,13 @@ add_action( 'wp_ajax_seomu_get_hybrid_analytics', function() {
         }
         wp_send_json_success( seomu_native_fetch_dashboard_data(
             $days,
-            'GA4 gagal (' . $ga4->get_error_message() . ') — menampilkan fallback statistik lokal.'
+            'GA4 gagal (' . $ga4->get_error_message() . ') — showing local fallback statistics.'
         ) );
     }
 
     wp_send_json_success( seomu_native_fetch_dashboard_data(
         $days,
-        'Mode lokal aktif. Klik tombol Setting GA4 di kanan atas untuk menghubungkan statistik GA4 live.'
+        'Local mode active. Click GA4 Settings in the top right to connect live GA4 statistics.'
     ) );
 } );
 
@@ -443,17 +443,17 @@ if ( ! function_exists( 'seomu_render_wp_welcome_analytics' ) ) {
             </style>
             <div class="seomu-wpd-head">
                 <div class="seomu-wpd-title">
-                    <h2>📊 Statistik Website</h2>
-                    <span id="seomu-wpd-source" class="seomu-wpd-badge">Memuat...</span>
+                    <h2>📊 Website Statistics</h2>
+                    <span id="seomu-wpd-source" class="seomu-wpd-badge">Loading...</span>
                 </div>
                 <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                     <select id="seomu-wpd-range" style="border-radius:6px; height:30px; font-size:12px;">
-                        <option value="7">7 Hari</option>
-                        <option value="30">30 Hari</option>
-                        <option value="90">90 Hari</option>
+                        <option value="7">7 Days</option>
+                        <option value="30">30 Days</option>
+                        <option value="90">90 Days</option>
                         <option value="all">All</option>
                     </select>
-                    <a href="<?php echo esc_url( $full_url ); ?>" class="button button-primary" style="border-radius:6px; height:30px; line-height:28px;">Lihat Detail →</a>
+                    <a href="<?php echo esc_url( $full_url ); ?>" class="button button-primary" style="border-radius:6px; height:30px; line-height:28px;">View Details →</a>
                 </div>
             </div>
             <div class="seomu-wpd-kpis">
@@ -463,8 +463,8 @@ if ( ! function_exists( 'seomu_render_wp_welcome_analytics' ) ) {
                 <div class="seomu-wpd-kpi"><small>Avg. Duration</small><strong id="wpd-dur">-</strong></div>
                 <div class="seomu-wpd-kpi"><small>Bounce Rate</small><strong id="wpd-bounce">-</strong></div>
             </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;"><div class="seomu-wpd-switch" role="group" aria-label="Sumber Data"><button type="button" data-wpd-src="auto" class="is-active">GA4</button><button type="button" data-wpd-src="native">Lokal</button></div><div class="seomu-wpd-switch" role="group" aria-label="Mode Grafik"><button type="button" data-wpd-mode="bar" class="is-active">Bar</button><button type="button" data-wpd-mode="line">Line</button></div></div>
-            <div id="seomu-wpd-chart" class="seomu-wpd-chart"><div style="text-align:center; padding-top:58px; color:#646970; font-size:12px;">Memuat grafik statistik...</div></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;"><div class="seomu-wpd-switch" role="group" aria-label="Sumber Data"><button type="button" data-wpd-src="auto" class="is-active">GA4</button><button type="button" data-wpd-src="native">Local</button></div><div class="seomu-wpd-switch" role="group" aria-label="Mode Grafik"><button type="button" data-wpd-mode="bar" class="is-active">Bar</button><button type="button" data-wpd-mode="line">Line</button></div></div>
+            <div id="seomu-wpd-chart" class="seomu-wpd-chart"><div style="text-align:center; padding-top:58px; color:#646970; font-size:12px;">Loading chart...</div></div>
         </div>
         <script>
         jQuery(document).ready(function($){
@@ -475,7 +475,7 @@ if ( ! function_exists( 'seomu_render_wp_welcome_analytics' ) ) {
             var wpdMode = 'bar', wpdSource = 'auto', wpdData = null;
             function renderChart(labels, views, users){
                 var box = document.getElementById('seomu-wpd-chart'); if (!box) return;
-                if (!labels || !labels.length) { box.innerHTML = '<div style="text-align:center;padding-top:58px;color:#646970;font-size:12px;">Belum ada data grafik.</div>'; return; }
+                if (!labels || !labels.length) { box.innerHTML = '<div style="text-align:center;padding-top:58px;color:#646970;font-size:12px;">No chart data yet.</div>'; return; }
                 var w = Math.max(420, box.clientWidth - 16), h = 134, padL = 34, padR = 12, padT = 16, padB = 22;
                 var plotW = w - padL - padR, plotH = h - padT - padB;
                 var maxV = Math.max(1, Math.max.apply(null, views.concat(users)));
@@ -502,11 +502,11 @@ if ( ! function_exists( 'seomu_render_wp_welcome_analytics' ) ) {
                 box.innerHTML=''; box.appendChild(svg);
             }
             function loadWpd(){
-                $('#seomu-wpd-source').text('Memuat...').removeClass('is-ga4');
+                $('#seomu-wpd-source').text('Loading...').removeClass('is-ga4');
                 $.post(ajaxUrl, {action:'seomu_get_hybrid_analytics', nonce:nonce, range:$('#seomu-wpd-range').val(), source:wpdSource, refresh:0}, function(r){
                     if (!r.success || !r.data) return;
                     var d = r.data;
-                    $('#seomu-wpd-source').text(d.source==='ga4'?'GA4 Live':'Native Lokal').toggleClass('is-ga4', d.source==='ga4');
+                    $('#seomu-wpd-source').text(d.source==='ga4'?'GA4 Live':'Native Local').toggleClass('is-ga4', d.source==='ga4');
                     $('#wpd-pv').text(fmtNum(d.kpis.pageviews));
                     $('#wpd-uv').text(fmtNum(d.kpis.users));
                     $('#wpd-sess').text(fmtNum(d.kpis.sessions));
